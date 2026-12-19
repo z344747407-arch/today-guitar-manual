@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="今日练琴">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="为动漫歌曲翻弹打好基础。可编辑的今日电吉他计划、可暂停计时和本地练习记录。">
+  <title>今日练琴 · 每次一小段</title>
+  <style>
+@charset "UTF-8";
+:root{--bg:#f6f5f0;--paper:#fffefa;--ink:#25382f;--muted:#68716a;--green:#245c46;--light:#eaf0e8;--line:#dedfd5;--warm:#eeebdf;--error:#9b3833;--radius:18px;font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;font-size:15px;line-height:1.7}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;border-radius:9px;padding:10px 17px;line-height:1.45;background:transparent;font-weight:600;transition:background .15s,transform .15s}button:hover:not(:disabled){background:var(--light)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;opacity:.5}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9e7e3e;outline-offset:4px}h1,h2,h3,p{margin:0}h2{font-size:25px;line-height:1.4;letter-spacing:-.7px}h3{font-size:20px;line-height:1.5}.shell{max-width:1192px;padding:0 36px;margin:auto}.topbar{height:104px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:750;line-height:1.2}.brand:hover{text-decoration:none}.brand small{display:block;font-size:10px;letter-spacing:3px;font-weight:500;margin-top:7px;color:var(--muted)}.brand-mark{background:var(--green);color:#fff;border-radius:13px;width:44px;height:44px;display:grid;place-items:center;font-size:29px}.topbar nav{display:flex;align-items:center;gap:29px;font-size:14px}.topbar nav .text-button{padding-right:0}.intro{padding:47px 0 37px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.9px;color:var(--muted)}h1{font-size:clamp(30px,4vw,43px);line-height:1.4;letter-spacing:-1.5px;margin:11px 0 9px;font-weight:700}h1 span{color:var(--green)}.intro-copy{color:var(--muted);font-size:15px}.long-goal{display:flex;align-items:center;gap:12px;margin-top:25px;max-width:970px;font-size:13px;color:var(--muted)}.long-goal p{flex:1;overflow-wrap:anywhere}.label-tag{font-size:10px;border:1px solid #d3d8cc;border-radius:4px;padding:2px 6px;white-space:nowrap;color:var(--green)}.text-button{color:var(--green);font-size:13px;white-space:nowrap;padding:7px 9px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:34px;align-items:start;padding-top:11px}.section-line{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.section-line .eyebrow{display:block;margin-bottom:4px}.date-control input{border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 9px;font-size:12px;max-width:148px}.budget-bar{display:flex;align-items:center;gap:15px;justify-content:space-between;margin-bottom:18px;font-size:13px}.segments{display:flex;padding:4px;background:var(--warm);border-radius:9px;gap:2px}.segments button{font-size:12px;padding:7px 11px;font-weight:500;white-space:nowrap;border-radius:6px}.segments button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #25382f14;color:var(--green);font-weight:700}.lesson-card{border:1px solid #d5dfce;background:var(--light);border-radius:var(--radius);padding:20px 23px}.lesson-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.pill{display:inline-block;background:#dbe6d6;border-radius:5px;padding:2px 8px;font-size:11px;color:var(--green);font-weight:600}.lesson-card h3{font-size:21px;margin-bottom:6px}.lesson-card>p{font-size:14px;line-height:1.8}.lesson-footer{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid #d4dece;font-size:11px;color:#566953;gap:8px}.song-line{display:flex;align-items:center;gap:12px;padding:18px 4px 20px}.song-line>div{flex:1;min-width:0}.song-line p{font-size:13px;overflow-wrap:anywhere}.small-icon{font-size:26px;color:#9b9e80;width:28px;text-align:center}.muted{color:var(--muted)}.small{font-size:11px}.plan-meta{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted);margin-bottom:9px}.plan-meta span:first-child{font-weight:650;color:var(--ink)}.task-list{display:grid;gap:9px}.task-card{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}.task-card summary{list-style:none;display:flex;gap:13px;align-items:center;padding:17px 18px;cursor:pointer}.task-card summary::-webkit-details-marker{display:none}.task-no{font-size:12px;color:#7b876e;width:21px;font-variant-numeric:tabular-nums}.task-heading{flex:1;min-width:0;font-size:14px;font-weight:650;overflow-wrap:anywhere}.task-heading small{display:block;font-size:10px;font-weight:500;color:var(--green);margin-top:3px}.task-minutes{font-size:12px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}.chevron{font-size:16px;color:#929b8c;display:inline-block;transition:transform .15s}.task-card[open] .chevron{transform:rotate(90deg)}.task-body{padding:0 22px 20px 52px;font-size:13px;line-height:1.9}.task-body p{white-space:pre-line;overflow-wrap:anywhere}.task-target{border-top:1px solid #edece5;margin-top:13px;padding-top:11px;display:flex;gap:10px}.task-target b{font-size:10px;white-space:nowrap;color:var(--green);padding-top:1px}.tab{font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:11px;line-height:2;background:#f4f3ed;border-radius:7px;padding:10px 12px;overflow-x:auto;white-space:pre;tab-size:2;margin:13px 0 0;max-width:100%}.task-card.is-rest{background:#f0eee4;border-style:dashed}.task-card.is-current{border-color:#609678;box-shadow:0 0 0 1px #609678}.rules{font-size:12px;color:var(--muted);margin:22px 0 0}.rules summary{cursor:pointer;color:var(--green);padding:8px 0}.rules p{margin-top:9px;line-height:1.9}.timer-column{position:sticky;top:25px;padding-top:2px}.timer-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 23px;box-shadow:0 8px 35px #25382f05}.timer-top{text-align:center}.timer-top .eyebrow{font-size:10px;display:block;letter-spacing:1px}.timer-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green);margin-top:15px}.timer-state:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8ca77b}.timer-digits{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:62px;font-weight:400;letter-spacing:-3px;text-align:center;line-height:1.3;margin-top:6px;font-variant-numeric:tabular-nums}.timer-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;min-height:20px}.timer-track{height:4px;background:#e9eae1;border-radius:10px;margin:25px 0 10px;overflow:hidden}.timer-track div{height:100%;width:0;background:#6b9279;transition:width .3s}.timer-split{font-size:10px;display:flex;justify-content:space-between;color:var(--muted);gap:8px}.timer-controls{display:grid;gap:9px;margin-top:25px}.primary{background:var(--green);color:#fff}.primary:hover:not(:disabled){background:#1b4937}.outline{border:1px solid #ccd4c8;background:transparent}.large{width:100%;padding:13px 17px;font-size:14px}.large span{float:right;font-size:11px;margin-top:3px}.timer-footnote{font-size:10px;color:var(--muted);line-height:1.9;margin-top:15px}.current-task{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}.current-task strong{display:block;margin-top:4px;font-size:13px}.current-task p{font-size:11px;margin-top:5px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}.gentle-note{display:flex;gap:12px;align-items:flex-start;padding:23px 16px 18px;color:var(--muted);font-size:11px;line-height:1.9}.gentle-note>span{color:#9c9e78;font-size:20px;line-height:1.3}.gentle-note strong{color:#586752;font-weight:600}.local-note{display:flex;gap:7px;align-items:flex-start;font-size:10px;color:var(--muted);padding:0 16px}.local-dot{width:5px;height:5px;border:1px solid #8d9c86;border-radius:50%;margin-top:7px}.history-section{border-top:1px solid var(--line);margin-top:49px;padding-top:36px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:650px;margin-bottom:22px}.stat{border-left:1px solid var(--line);padding-left:17px}.stat:first-child{border:0;padding-left:0}.stat span{display:block;font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:23px;font-weight:500;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}.empty-state{background:#eeeee6;border-radius:12px;padding:30px;text-align:center;color:var(--muted);font-size:13px}.empty-state strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}.empty-state .primary{margin-top:15px}.empty-symbol{font-size:28px;color:#8d9c7c;margin-bottom:6px}.history-record{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:10px 0}.history-record>summary{cursor:pointer;display:flex;justify-content:space-between;gap:20px;list-style:none;padding:18px 20px;font-size:13px}.history-record>summary strong{display:block;font-size:14px;font-weight:600}.history-record>summary small{color:var(--muted);font-size:11px}.history-body{border-top:1px solid var(--line);padding:18px 22px;font-size:12px}.history-body ul{margin:10px 0;padding-left:20px}.history-body li{margin-bottom:8px;overflow-wrap:anywhere}.history-body p{white-space:pre-line;margin-top:9px;overflow-wrap:anywhere}.resume-note{padding:17px 20px;border-radius:10px;background:#ecebe2;margin-top:18px;font-size:12px}.resume-note p{margin-top:7px;white-space:pre-line;overflow-wrap:anywhere}footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:10px;color:var(--muted)}footer>span{font-weight:650;color:var(--ink);font-size:12px}.notice{background:#eeefdf;border:1px solid #d7d9c2;border-radius:10px;font-size:12px;padding:12px 16px;margin:14px 0;overflow-wrap:anywhere}.notice.danger{background:#fbede8;color:var(--error);border-color:#e8c5ba}.hint{font-size:12px;color:var(--muted);line-height:1.8;margin:11px 0}.field-error{color:var(--error);font-size:12px;margin-top:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;top:-100px;left:16px;background:var(--paper);border:2px solid var(--green);padding:8px;z-index:20}.skip-link:focus{top:10px}dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:27px;max-width:680px;width:calc(100% - 32px);max-height:90dvh;overflow:auto;box-shadow:0 20px 100px #14231d33}dialog::backdrop{background:#1e302b66;backdrop-filter:blur(3px)}.dialog-heading{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:16px}.dialog-heading h2{font-size:23px;margin-top:3px}.icon-button{font-size:26px;padding:0 7px;line-height:1.3;color:var(--muted)}label{display:block;font-size:12px;font-weight:600}dialog label{margin:15px 0}input:not([type=date]),textarea,select{display:block;width:100%;border:1px solid #cdd3c6;border-radius:7px;padding:9px 11px;background:#fffefa;margin-top:6px;font-size:13px;line-height:1.6;min-width:0}textarea{resize:vertical;min-height:60px}select{cursor:pointer}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:-27px;margin:25px -5px -7px;padding:15px 5px 7px;background:var(--paper);border-top:1px solid var(--line);z-index:2}.editor-item{border-top:1px solid var(--line);padding-top:12px;margin-top:19px}.editor-item>strong{font-size:13px}.editor-row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px}.editor-total{position:sticky;top:-27px;background:var(--paper);padding:12px 0;z-index:2;font-size:13px;border-bottom:1px solid var(--line)}.checkin-time{padding:13px 17px;border-radius:10px;background:var(--light);font-size:14px;color:var(--green)}.assessment{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.assessment strong{display:block;font-size:13px}.assessment p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:4px;overflow-wrap:anywhere}.assessment select{margin:0;font-size:12px}#data-dialog>p{font-size:13px;line-height:1.9;margin-bottom:17px}hr{border:0;border-top:1px solid var(--line);margin:25px 0}[hidden]{display:none!important}::selection{background:#d8e6ce}
+@media(min-width:1100px){.workspace{gap:44px}}
+@media(max-width:900px){.shell{padding:0 25px}.workspace{grid-template-columns:minmax(0,1fr) 295px;gap:23px}.timer-card{padding:23px 20px}.budget-bar{display:block}.budget-bar>span{display:block;margin-bottom:9px}.segments{width:max-content}.long-goal{flex-wrap:wrap}.long-goal p{flex-basis:70%}}
+@media(max-width:700px){.shell{padding:0 20px}.topbar{height:83px}.topbar nav{gap:12px;font-size:12px}.brand{font-size:18px;gap:9px}.brand-mark{width:35px;height:38px;font-size:25px}.brand small{font-size:8px;letter-spacing:2px}.intro{padding:30px 0 26px}h1{font-size:32px;letter-spacing:-1px}.intro-copy{font-size:13px}.long-goal{gap:9px;margin-top:20px;align-items:start}.long-goal p{flex-basis:64%;font-size:11px}.long-goal .text-button{margin-left:auto;padding:1px 3px;font-size:11px}.workspace{display:flex;flex-direction:column;gap:20px}.plan-column,.timer-column{width:100%}.timer-column{position:static;order:-1;padding:0}.timer-card{padding:18px 22px}.timer-top{display:flex;justify-content:space-between;align-items:center}.timer-state{margin:0}.timer-digits{font-size:53px;line-height:1.1;margin-top:10px}.timer-caption{font-size:11px;margin-top:5px}.timer-track{margin-top:15px}.timer-controls{display:flex;margin-top:15px;gap:9px}.timer-footnote{margin-top:10px;line-height:1.7}.gentle-note,.local-note{display:none}.current-task{margin-top:12px;padding-top:10px}.current-task p{display:none}.current-task strong{margin-top:0}.current-task .small{font-size:9px}.timer-controls button{min-width:0;font-size:12px}.timer-controls button span{display:none}.section-line{margin:8px 0 16px;gap:8px}.section-line h2{font-size:23px}.budget-bar{display:flex;gap:8px;margin:15px 0}.budget-bar>span{margin:0;font-size:11px}.segments button{padding:7px 9px;font-size:11px}.lesson-card{padding:17px 18px}.lesson-card h3{font-size:19px}.lesson-card>p{font-size:13px}.lesson-footer{font-size:10px}.song-line{padding:15px 2px}.task-card summary{padding:15px 16px;gap:10px}.task-body{padding:0 17px 17px 47px}.history-section{margin-top:28px;padding-top:23px}.stats{gap:10px}.stat{padding-left:12px}.stat strong{font-size:18px}.stat span{font-size:10px}footer{flex-wrap:wrap;gap:7px;font-size:9px;padding:18px 0;margin-top:28px}footer p{order:3;width:100%}footer .text-button{font-size:11px}dialog{padding:21px;max-height:92dvh}.dialog-actions{bottom:-21px;gap:8px}.dialog-actions button{font-size:12px;padding:10px 13px}.dialog-heading h2{font-size:21px}.editor-total{top:-21px}.assessment{grid-template-columns:minmax(0,1fr) 100px;gap:10px}}
+@media(max-width:380px){.shell{padding:0 14px}.topbar nav{gap:10px}.topbar nav a:first-child{display:none}h1{font-size:27px}.long-goal p{flex-basis:60%}.budget-bar{display:block}.budget-bar>span{margin-bottom:7px}.segments{width:100%;justify-content:space-between}.segments button{padding:8px 12px}.date-control input{max-width:130px;font-size:11px;padding:6px}.timer-top .eyebrow{font-size:9px;letter-spacing:.4px}.timer-card{padding:16px 18px}.task-heading{font-size:13px}.task-body{padding-left:18px}.plan-meta{font-size:9px}.lesson-footer{align-items:flex-start}.lesson-footer .text-button{font-size:11px}.history-record>summary{padding:14px;gap:10px}.history-record>summary strong{font-size:12px}.history-record>summary small{font-size:10px}.assessment{grid-template-columns:minmax(0,1fr);gap:8px}.assessment select{width:100%}.editor-row{grid-template-columns:minmax(0,1fr) 75px;gap:9px}.dialog-heading h2{font-size:19px}}
+.goal-path{margin-top:23px;border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--paper)}.goal-path-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.goal-path-heading h2{font-size:19px;letter-spacing:0;margin-top:4px}.goal-path-heading .pill{white-space:nowrap}.goal-path>.hint{margin:10px 0 16px;font-size:12px}.goal-roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}.route-step{border-left:2px solid var(--line);padding:0 10px;min-width:0}.route-step.current{border-color:var(--green)}.route-number{display:block;color:#87957f;font-size:10px;font-variant-numeric:tabular-nums}.route-step.current .route-number{color:var(--green);font-weight:700}.route-step strong{display:block;font-size:12px;font-weight:600;line-height:1.8;margin:2px 0;overflow-wrap:anywhere}.route-step small{display:block;font-size:10px;color:var(--muted)}.route-step.future{opacity:.72}.route-criterion{border-top:1px solid #ecece3;margin-top:17px;padding-top:11px;font-size:11px;color:var(--muted)}.lesson-card .plan-purpose{font-size:11px;color:#52634b;margin-top:11px;padding-top:10px;border-top:1px solid #d4dece;line-height:1.9}.task-body .task-purpose{font-size:11px;color:var(--green);border-left:2px solid #c6d4be;padding-left:10px;margin-bottom:12px;line-height:1.8}.goal-editor-preview{background:var(--light);border:1px solid #d5dfce;border-radius:10px;padding:15px 18px;margin-top:16px;font-size:13px}.goal-editor-preview ul{font-size:12px;padding-left:20px;margin:10px 0}.goal-editor-preview li{margin:4px 0;overflow-wrap:anywhere}.history-goal{color:var(--green);margin-bottom:12px!important}
+@media(max-width:700px){h1 span{display:inline-block}.local-note{display:flex;padding:12px 4px 0;font-size:11px}.local-note br{display:none}.goal-path{padding:17px;margin-top:20px}.goal-path-heading{align-items:start;gap:10px}.goal-path-heading h2{font-size:16px}.goal-path-heading .pill{font-size:10px}.goal-path-heading .eyebrow{font-size:9px;letter-spacing:.7px}.goal-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.route-criterion{line-height:1.9}.long-goal .text-button{white-space:normal}.goal-editor-preview{padding:13px}}
+.tool-bridge{margin:0 0 18px;font-size:11px;color:var(--muted);border:1px dashed #c8d2c2;border-radius:9px;padding:10px 13px;background:#f0f2e9}.tool-bridge>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:var(--green);font-size:12px}.tool-bridge>summary::-webkit-details-marker{display:none}.tool-bridge>summary>span:nth-child(2){flex:1}.tool-bridge>summary>span:last-child{font-size:18px;line-height:1}.tool-bridge>div{padding-top:9px}.tool-bridge p+p{margin-top:8px}.tool-bridge a{text-decoration:underline;text-underline-offset:3px}.resource-guide{margin-top:17px;background:#f1f3e9;border:1px solid #d9dfcd;border-radius:9px;line-height:1.8}.resource-guide>summary{display:flex;gap:9px;align-items:center;list-style:none;cursor:pointer;padding:11px 13px;font-size:11px}.resource-guide>summary::-webkit-details-marker{display:none}.resource-name{color:var(--green);font-size:10px;font-weight:750;letter-spacing:.3px}.resource-title{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.resource-optional{white-space:nowrap;font-size:10px;color:var(--muted)}.resource-content{padding:0 15px 15px;font-size:12px}.resource-launch-note{font-size:10px;color:var(--muted)}.resource-content ol{margin:12px 0;padding-left:22px}.resource-content li{padding-left:1px;margin:9px 0;overflow-wrap:anywhere}.resource-return{background:#e6ecde;padding:10px 12px;border-radius:6px;margin-top:13px}.resource-return>strong{font-size:10px;color:var(--green);font-weight:600}.resource-return>p{font-size:11px;margin-top:4px}.resource-extra{font-size:10px;color:var(--muted);margin-top:10px}.fretgirl-open{display:inline-block;border:1px solid #b9cbb0;background:var(--paper);border-radius:7px;padding:8px 12px;font-weight:650;font-size:11px;margin:12px 0 6px;color:var(--green)}.fretgirl-open:hover{background:#e0ead8;text-decoration:none}.resource-timing,.resource-access{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.8}
+@media(max-width:700px){.resource-content{padding:0 12px 12px}.resource-guide>summary{gap:7px;padding:10px}.tool-bridge{padding:10px}.tool-bridge>summary{font-size:11px}}
+@media(max-width:380px){.resource-guide>summary{flex-wrap:wrap}.resource-name{flex-basis:100%}.resource-title{font-size:11px}.fretgirl-open{font-size:10px;padding:9px 10px}.resource-content{font-size:11px}.tool-bridge>summary .pill{font-size:9px;padding:2px 5px}}
+.goal-path>summary{list-style:none;cursor:pointer}.goal-path>summary::-webkit-details-marker{display:none}.goal-path:not([open]) .goal-path-heading h2{font-size:16px}.goal-path:not([open]){padding-top:14px;padding-bottom:14px}.advance-button{font-size:11px;margin-top:13px;width:100%;white-space:normal;line-height:1.8}.tempo-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-top:15px;padding:15px 18px}.tempo-card>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:12px}.tempo-card>summary::-webkit-details-marker{display:none}.tempo-card>summary>strong{margin-left:auto;font-size:13px;color:var(--green)}#tempo-state{font-size:10px;color:var(--muted)}.tempo-content{padding-top:15px}.tempo-content>label{font-size:11px}.bpm-number-row{display:grid;grid-template-columns:43px minmax(0,1fr) 43px;gap:8px;align-items:center;margin-top:4px}.bpm-number-row button{padding:9px 5px;border:1px solid var(--line);font-size:12px}#bpm-number{margin:0;text-align:center;font-size:27px;line-height:1.2;padding:7px 4px;height:49px;font-variant-numeric:tabular-nums}#bpm-range{padding:0;border:0;accent-color:var(--green);height:25px;margin:12px 0}.tempo-options{display:grid;grid-template-columns:minmax(0,1fr) 115px;gap:10px;align-items:end}.tempo-options label{font-size:10px}.tempo-options select{font-size:10px;padding:9px 6px;margin-top:4px}.tempo-options button{font-size:11px;padding:11px 8px}.beat-dots{display:flex;gap:10px;justify-content:center;margin-top:16px}.beat-dots span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--warm);color:#7c8578;font-size:10px}.beat-dots span.active{background:var(--green);color:#fff}.stable-tempo-row{display:flex;align-items:center;gap:7px;justify-content:space-between;font-size:10px;margin-top:13px;border-top:1px solid var(--line);padding-top:7px}.stable-tempo-row button{font-size:10px;padding:5px}.tempo-content .hint{font-size:10px;margin:10px 0 6px}.video-entry{width:100%;font-size:12px;margin-top:12px;padding:13px}.core-assessment{background:var(--light);border-radius:8px;padding:14px;margin-top:10px}.core-assessment .pill{font-size:9px;margin-bottom:5px}.assessment label{margin:0}.bottleneck-fieldset{border:1px solid var(--line);border-radius:10px;margin:22px 0 15px;padding:12px}.bottleneck-fieldset legend{font-size:12px;font-weight:650;padding:0 7px}.bottleneck-fieldset legend .muted{font-size:10px;font-weight:400}#bottleneck-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inline-check{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:500}.inline-check input[type=checkbox]{display:inline-block;width:16px;height:16px;margin:0;padding:0;border:0;accent-color:var(--green);flex-shrink:0}.bottleneck-fieldset .inline-check{margin:0;padding:8px;border:1px solid #d7dfd0;border-radius:7px;background:var(--paper)}.bottleneck-fieldset .hint{font-size:10px;margin-bottom:0}#video-dialog{max-width:740px}.video-preview-wrap{position:relative;aspect-ratio:16/9;background:#26362f;border-radius:10px;overflow:hidden;margin-top:15px}#video-preview{display:block;width:100%;height:100%;object-fit:contain}#video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center;color:#e2e8dc;font-size:13px}.video-status-row{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:12px 0}.video-status-row strong{font-size:12px;font-weight:600}#video-duration{font-family:ui-monospace,Consolas,monospace;font-size:19px;white-space:nowrap}.video-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 130px;gap:13px;align-items:end}.video-settings label{margin:0;font-size:11px}.video-settings .inline-check{padding-bottom:10px}.video-settings select{margin-top:5px;padding:8px 9px;font-size:12px}.video-controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 9px}.video-controls button{font-size:12px;padding:10px 13px}.video-file-label{border-top:1px solid var(--line);padding-top:16px;font-size:12px}#clip-result{border-top:1px solid var(--line);margin-top:20px;padding-top:8px}#clip-context{font-size:12px;line-height:1.8}#clip-discard .video-controls{margin:12px 0 0}#video-error{line-height:1.8}.video-status-row.is-recording strong{color:#a13832}.video-status-row.is-recording strong:before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:6px}
+@media(max-width:700px){.tempo-card{padding:12px 17px;margin-top:11px}.tempo-content{padding-top:12px}.video-entry{font-size:11px;padding:10px;margin-top:9px}.video-settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.video-settings .inline-check{grid-column:1/-1;padding:0}.video-controls button{font-size:11px;padding:10px 11px}.video-preview-wrap{margin-top:10px}#video-title{font-size:19px}#video-placeholder{font-size:11px}.core-assessment{padding:11px}.bottleneck-fieldset{padding:10px}.bottleneck-fieldset legend .muted{display:block}}
+@media(max-width:380px){.topbar nav{gap:6px}.topbar nav .text-button{padding-left:4px;font-size:11px}.topbar .brand{font-size:16px}.tempo-options{grid-template-columns:minmax(0,1fr) 112px}.video-status-row{align-items:start}.video-status-row strong{font-size:11px}.video-controls{gap:7px}.video-controls button{flex:1;min-width:90px}.bottleneck-fieldset .inline-check{font-size:10px;padding:7px}#bottleneck-options{gap:6px}.goal-path-heading .pill{font-size:9px}.goal-path:not([open]) .goal-path-heading h2{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.delivery-choice{border:1px solid var(--line);background:var(--light);border-radius:10px;padding:12px 14px;margin:14px 0}.delivery-choice p{margin:6px 0 0}.native-video-options{display:grid;grid-template-columns:1fr 1fr;gap:16px}.native-video-options label{min-width:0}.native-video-options input{max-width:100%;font-size:12px}.clip-inbox{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.clip-inbox h3{font-size:16px}.clip-queue-item{padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow-wrap:anywhere}.clip-queue-item strong{font-size:13px}.clip-queue-item p{margin:6px 0}.clip-queue-state{color:var(--green);font-size:12px;font-weight:650}.clip-queue-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.clip-queue-actions button{font-size:11px;padding:9px 10px}.phone-help{margin:20px 0}.phone-help summary{cursor:pointer;font-size:13px;font-weight:650;padding:9px 0}.phone-help p{font-size:12px;line-height:1.9}.phone-help input{font-size:16px}.mobile-dock{display:none}#clip-context[readonly]{background:var(--warm)}.clip-delete-confirm button{margin:6px 8px 0 0}
+@media(max-width:700px){
+  html{scroll-padding-bottom:100px}.shell{padding-bottom:85px}.mobile-dock{display:grid;grid-template-columns:1fr 1.3fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:10;border-top:1px solid var(--line);background:var(--paper);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}.mobile-dock a,.mobile-dock button{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:13px;border-radius:10px;text-decoration:none}.mobile-dock button{background:var(--green);color:white;font-weight:650}
+  #video-dialog{width:calc(100% - 16px);max-width:740px;max-height:calc(100dvh - 16px);padding:18px 14px;margin:auto;border-radius:16px;overscroll-behavior:contain}#video-title{font-size:20px;line-height:1.45}#video-dialog .hint,#video-dialog .small{font-size:12px;line-height:1.8}#video-dialog .video-preview-wrap{aspect-ratio:4/3;max-height:38dvh}#video-dialog .video-controls button{min-height:46px;flex:1;min-width:110px;font-size:13px}#video-dialog input,#video-dialog select,#video-dialog textarea{font-size:16px}#video-dialog .video-controls{gap:8px}.video-settings label{font-size:13px}.video-settings select{min-height:44px}.delivery-choice .inline-check{font-size:13px;min-height:32px}.inline-check input[type=checkbox]{width:20px;height:20px}.native-video-options{grid-template-columns:1fr;gap:5px}.native-video-options .video-file-label{margin:5px 0;padding-top:10px;font-size:13px}.clip-inbox .section-line{gap:8px}.clip-inbox .section-line button{min-height:44px}.clip-queue-actions button{min-height:44px;font-size:12px}.phone-help summary{min-height:44px}.phone-help p{font-size:12px}.topbar nav a,.topbar nav button{min-height:40px;display:inline-flex;align-items:center}#bpm-number{font-size:26px}.bpm-number-row button{min-height:44px}
+}
+@media(max-width:360px){#video-title{font-size:18px}.mobile-dock{gap:5px}.mobile-dock a,.mobile-dock button{font-size:12px}.video-settings{gap:9px}.clip-queue-item{padding:12px}.delivery-choice{padding:10px}}
+.video-self-report{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin:12px 0}.video-self-report label{font-size:12px;margin:0}.video-self-report .muted{font-size:10px}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:700px){.video-self-report{grid-template-columns:1fr}.video-self-report label{font-size:13px}#camera-actions{position:sticky;bottom:-18px;z-index:3;background:var(--paper);padding:10px 0;border-top:1px solid var(--line)}#video-dialog .video-preview-wrap{max-height:30dvh}.delivery-choice{margin:10px 0}.delivery-choice p{font-size:11px!important;line-height:1.6!important}.video-controls button#record-stop{min-width:80px}}
+
+</style>
+  
+  
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#practice">跳到今日练习</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">♫</span><span>今日练琴<small>每次一小段</small></span></a>
+      <nav aria-label="页面导航"><a href="#practice">今日计划</a><a href="#history">练习记录</a><button id="video-open-top" class="text-button">录视频</button><button id="data-open" class="text-button">备份</button></nav>
+    </header>
+    <div id="storage-warning" class="notice danger" role="alert" hidden></div>
+    <div id="live-message" class="sr-only" role="status" aria-live="polite"></div>
+    <section class="intro" aria-label="练琴目标">
+      <div class="eyebrow">ELECTRIC GUITAR / 你的练习空间</div>
+      <h1>离喜欢的歌，<span>再近一小段。</span></h1>
+      <p class="intro-copy">不急着弹完整首。今天，把一小句弹稳就很好。</p>
+      <div class="long-goal"><span class="label-tag">长期目标</span><p id="long-goal"></p><button id="goal-edit" class="text-button">修改目标与路线</button></div>
+      <details class="goal-path" aria-label="由长期目标安排的学习路线">
+        <summary class="goal-path-heading"><div><span class="eyebrow">展开长期路线与验收标准</span><h2 id="route-title"></h2></div><span class="pill" id="route-stage"></span></summary>
+        <p id="route-copy" class="hint"></p>
+        <ol id="goal-roadmap" class="goal-roadmap"></ol>
+        <p id="route-criterion" class="route-criterion"></p>
+        <p id="goal-outcome-copy" class="route-criterion"></p>
+      </details>
+    </section>
+    <main>
+      <section id="practice" class="workspace" aria-label="今日练琴">
+        <div class="plan-column">
+          <div class="section-line"><div><span class="eyebrow">TODAY'S SESSION</span><h2 id="plan-heading">今天练什么</h2></div><label class="date-control"><span class="sr-only">查看计划日期</span><input id="plan-date" type="date"></label></div>
+          <div id="crossday" class="notice" hidden></div>
+          <div id="goal-change-notice" class="notice" role="status" hidden></div>
+          <div id="no-plan" class="empty-state" hidden><strong>这天没有练习计划</strong><p>漏天不用补课，从今天继续就好。</p><button id="back-today" class="primary">回到今天</button></div>
+          <div id="plan-content">
+            <div class="budget-bar"><span>今天有多少时间？</span><div class="segments" role="group" aria-label="练习时间预算"><button data-budget="5" aria-pressed="false">5 分钟</button><button data-budget="15" aria-pressed="false">15 分钟</button><button data-budget="30" aria-pressed="true">30 分钟</button><button data-budget="60" aria-pressed="false">60 分钟</button></div></div>
+            <p id="budget-lock" class="hint" hidden>本次计划已锁定；结束打卡后可切换时间、日期或编辑计划。</p>
+            <article class="lesson-card">
+              <div class="lesson-header"><span id="lesson-badge" class="pill"></span><button id="plan-edit" class="text-button">编辑计划 ↗</button></div>
+              <h3 id="lesson-title"></h3><p id="today-goal"></p>
+              <p id="plan-purpose" class="plan-purpose"></p>
+              <p id="adaptation-copy" class="plan-purpose" hidden></p>
+              <div class="lesson-footer"><span id="progress-copy"></span><button id="lesson-open" class="text-button">选择课程</button></div>
+              <button id="advance-lesson" class="outline advance-button" hidden>按自评尝试下一课</button>
+            </article>
+            <div class="song-line"><span class="small-icon" aria-hidden="true">♪</span><div><span class="muted small">自选曲目 / 段落</span><p id="song-copy"></p></div><button id="song-edit" class="text-button">填写</button></div>
+            <details class="tool-bridge">
+              <summary><span class="pill">配套工具</span><span>用 FretGirl 看指板、查和弦</span><span aria-hidden="true">›</span></summary>
+              <div><p>对应任务里已配好操作指引：去原站看位置，回到这里照计划练、做自评和打卡。工具是可选参考，不增加计划时间；5 分钟短练可直接跳过。</p><p>点任务中的入口会打开原站首页，需要按步骤手动设置；不会自动选好和弦、读取曲谱或同步记录。建议先在本页开始计时，再打开工具；切到原站仍继续计时，离开练习请暂停。</p><p>只需指板、基础和弦库或基础乐理即可配合这些任务。Jam、编辑进行、导谱等功能可能需要 Pro，实际权限以原站为准；这里不代开账号、不自动试用或购买。</p><p><a href="https://fretgirl.cn/terms" target="_blank" rel="noopener noreferrer">FretGirl 条款 ↗</a><span aria-hidden="true"> · </span><a href="https://fretgirl.cn/pricing" target="_blank" rel="noopener noreferrer">原站功能与权限 ↗</a></p><p class="small muted">FretGirl 的模型、课程和伴奏留在原站；下方任务指引由本页编写。</p></div>
+            </details>
+            <div class="plan-meta"><span id="plan-total"></span><span>每项都可展开操作说明</span></div>
+            <div id="task-list" class="task-list"></div>
+            <div id="resume-note" class="resume-note" hidden><span class="eyebrow">接着上次的小进步</span><p id="resume-copy"></p></div>
+            <details class="rules"><summary>长期目标怎样决定今天练什么？</summary><p>先根据长期目标安排综合翻弹、旋律主音或节奏伴奏路线，再按当前阶段和可用时间生成任务。旋律路线优先短句、交替拨弦和换弦；伴奏路线优先和弦转换、消音与休止。每项练习都有服务于目标的理由。</p><p>这是透明的内置规则，不调用 AI：自动模式识别目标中的旋律／主音、伴奏／和弦等关键词；没限定声部时采用综合翻弹，也可自行选重点。相同基础可以共用，自由文字不会被当作已经取得曲谱或学会某种技巧。</p><p>打卡时选择拍子、换弦、杂音、和弦或用力的卡点，下次会从原预算中分出1～6分钟处理最相关的1～2项，不额外加时。空着表示这次没有要延续的卡点；普通备注不会被猜测成结构化反馈。BPM由你调整，不因打卡自动提速。</p><p>本课核心技巧由你自评达标后会提示下一步；调音、复盘未评不阻挡核心进阶，是否换课仍由你决定。漏天不跳级、不补课，计时结束不代表学会。路线从基础到2～4小节、主歌／副歌，再到完整简化声部；允许降速和简化。</p><p>修改目标会保留今天的时间预算，重排未开始的练习；进行中的本次仍保留原目标。60分钟含5分钟休息。速度控制同步修改本课说明里的BPM数字，谱例和每拍音符数量不变；长期目标速度单独保存。</p><p>录像仅在你操作并允许设备后开始，先保存在此浏览器。预览后下载，再手动附到 Cindy 的学习小助手会话。网页不自动上传或判分。目标由你自评，网页不会听音评分。手腕、手指或肩膀出现疼痛时，请停止练习。</p></details>
+          </div>
+        </div>
+        <aside class="timer-column" aria-label="练习计时">
+          <section id="timer-card" class="timer-card">
+            <div class="timer-top"><span class="eyebrow">留一点时间给音乐</span><span id="timer-state" class="timer-state">准备好就开始</span></div>
+            <div id="timer-readout" class="timer-digits" role="timer" aria-label="实际练习用时" aria-live="off">00:00</div>
+            <p id="timer-caption" class="timer-caption">今天，先从第一个音开始。</p>
+            <div class="timer-track"><div id="timer-progress"></div></div>
+            <div class="timer-split"><span id="elapsed-copy">实际 0 秒</span><span id="budget-copy">计划 30 分钟</span></div>
+            <div class="timer-controls"><button id="timer-start" class="primary large">开始练习 <span aria-hidden="true">▶</span></button><button id="timer-finish" class="outline large" hidden>结束并打卡</button></div>
+            <p class="timer-footnote">未用满时间也能打卡。暂停不计时；切到后台、刷新或关闭页面后继续计时，离开前请先暂停。</p>
+            <div id="current-task" class="current-task" hidden><span class="muted small">按用时建议 · 可按自己的节奏练</span><strong id="current-task-title"></strong><p id="current-task-detail"></p></div>
+          </section>
+          <details id="tempo-panel" class="tempo-card" open>
+            <summary><span>节拍器</span><strong id="tempo-summary">50 BPM</strong><span id="tempo-state">未开启</span></summary>
+            <div class="tempo-content">
+              <label for="bpm-number">练习速度（BPM）</label>
+              <div class="bpm-number-row"><button id="bpm-minus" type="button" aria-label="降低5 BPM">−5</button><input id="bpm-number" type="number" min="20" max="240" step="1" value="50" inputmode="numeric"><button id="bpm-plus" type="button" aria-label="提高5 BPM">+5</button></div>
+              <input id="bpm-range" type="range" min="20" max="240" step="1" value="50" aria-label="调整练习BPM">
+              <div class="tempo-options"><label>每拍提示<select id="beat-division"><option value="1">1 声 · 四分音符</option><option value="2">2 声 · 八分音符</option></select></label><button id="metronome-toggle" class="primary" type="button">开启节拍器</button></div>
+              <div id="beat-dots" class="beat-dots" aria-label="四拍重音提示"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              <div id="stable-tempo-row" class="stable-tempo-row" hidden><span id="stable-tempo-copy"></span><button id="use-stable-tempo" class="text-button" type="button">用这个速度</button></div>
+              <p id="tempo-message" class="hint" role="status"></p><p class="small muted">20～240 BPM，可随时降速；BPM 同步到本课说明。暂停练习或切到后台会停节拍器，练习计时规则保持不变。不会自动提速。</p>
+            </div>
+          </details>
+          <button id="video-open" class="outline video-entry" type="button">录一小段，发来纠错 ↗</button>
+          <div class="gentle-note"><span aria-hidden="true">✦</span><p><strong>5 分钟也算一次练习。</strong><br>打卡记录你来过，技巧目标留给自己慢慢达到。</p></div>
+          <div class="local-note"><span class="local-dot" aria-hidden="true"></span><p>记录保存在当前浏览器，<br>换设备不会自动同步。</p></div>
+        </aside>
+      </section>
+      <section id="history" class="history-section" aria-label="练习记录">
+        <div class="section-line"><div><span class="eyebrow">LITTLE BY LITTLE</span><h2>每一次，都留下来</h2></div><button id="history-export" class="text-button">导出备份 ↗</button></div>
+        <div id="stats" class="stats"></div>
+        <div id="history-list"></div>
+      </section>
+    </main>
+    <footer><span>今日练琴 <span class="muted">/ V1</span></span><p>为喜欢的歌，慢慢来。标准调弦 · 本地记录 · 无需账号</p><button id="footer-data" class="text-button">数据与备份</button></footer>
+  </div>
+  <dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form"><div class="dialog-heading"><h2 id="edit-title">编辑今日计划</h2><button type="button" class="icon-button" data-close="edit-dialog" aria-label="关闭编辑">×</button></div><div id="edit-content"></div><p id="edit-error" class="field-error" role="alert"></p><div class="dialog-actions"><button type="button" class="outline" data-close="edit-dialog">取消</button><button type="submit" id="edit-save" class="primary">保存修改</button></div></form></dialog>
+  <dialog id="checkin-dialog" aria-labelledby="checkin-title"><form id="checkin-form"><div class="dialog-heading"><div><span class="eyebrow">GOOD PRACTICE</span><h2 id="checkin-title">这次，就练到这里。</h2></div><button type="button" id="checkin-close" class="icon-button" aria-label="返回已暂停练习">×</button></div><div id="checkin-time" class="checkin-time"></div><p class="hint">核心技巧由你自评；调音、复盘等辅助项未评分，不影响核心进阶。未达标也能打卡。</p><div id="assessments"></div><fieldset class="bottleneck-fieldset"><legend>这次卡在哪里？<span class="muted"> 可多选，会调整下次练习</span></legend><div id="bottleneck-options"></div><p class="hint">选最明显的即可；下次先处理当前课最相关的 1～2 项。留空表示这次没有要延续的卡点。</p></fieldset><label>能稳定演奏的 BPM <span class="muted">自评，选填</span><input id="stable-bpm-input" type="number" min="20" max="240" step="1" inputmode="numeric" placeholder="只填实际能弹稳的速度"></label><label>卡住的位置 <span class="muted">选填</span><input id="stuck-input" maxlength="300" placeholder="例如：从一弦换二弦，第一下容易碰错"></label><label>下次从哪里开始 <span class="muted">选填</span><input id="next-input" maxlength="300" placeholder="例如：先慢弹换弦前后两个音 3 轮"></label><label>给自己一句话 <span class="muted">选填</span><textarea id="note-input" rows="2" maxlength="500" placeholder="一点进步、今天的手感，都可以"></textarea></label><p id="checkin-error" class="field-error" role="alert"></p><div class="dialog-actions"><button id="checkin-back" type="button" class="outline">返回已暂停练习</button><button id="checkin-save" type="submit" class="primary">保存本次打卡 ✓</button></div></form></dialog>
+  <dialog id="video-dialog" aria-labelledby="video-title">
+    <div class="dialog-heading"><div><span class="eyebrow">A LITTLE CLIP, A CLEAR NEXT STEP</span><h2 id="video-title">录一段，让我帮你看动作</h2></div><button id="video-close" class="icon-button" type="button" aria-label="关闭录像">×</button></div>
+    <p class="hint">先录20～30秒，拍清两只手和琴声；也可用手机相机拍摄，或选择已有视频。</p>
+    <div class="delivery-choice"><strong>手动发送，未上传</strong><p class="small muted">录制 / 选片 → 预览 → 下载视频、复制说明 → 回到 Cindy 的学习小助手会话，手动添加附件发送。网页只在此浏览器保存片段。</p></div>
+    <div class="video-preview-wrap"><video id="video-preview" playsinline muted aria-label="摄像头或已录视频预览"></video><div id="video-placeholder">点“打开摄像头”后才会申请权限</div></div>
+    <div class="video-status-row"><strong id="video-status" role="status">摄像头未开启</strong><span id="video-duration">00:00</span></div>
+    <div class="video-settings"><label>镜头<select id="video-facing"><option value="user">默认 / 前置</option><option value="environment">手机后置</option></select></label><label>最长录制<select id="video-limit"><option value="30">30 秒</option><option value="60">60 秒</option><option value="120">120 秒</option></select></label><label class="inline-check"><input id="video-audio" type="checkbox" checked>同时录声音</label></div>
+    <div id="camera-actions" class="video-controls"><button id="camera-start" class="outline" type="button">打开摄像头</button><button id="record-start" class="primary" type="button" disabled>开始录制</button><button id="record-stop" class="outline" type="button" disabled>结束录制</button></div>
+    <p id="video-error" class="field-error" role="alert"></p>
+    <div class="video-self-report"><label>本段自评稳定 BPM <span class="muted">选填，非自动测量</span><input id="video-self-bpm" type="number" min="20" max="240" step="1" inputmode="numeric" placeholder="还不确定可留空"></label><label>想让我看的卡点 <span class="muted">选填，录前或选片前填写</span><input id="video-problem" maxlength="300" placeholder="如换弦时碰到旁边的弦"></label></div>
+    <div class="native-video-options"><label class="video-file-label">用手机相机拍一段<input id="video-capture" type="file" accept="video/*" capture="environment"></label><label class="video-file-label">选已有视频<input id="video-file" type="file" accept="video/*"></label></div>
+    <section id="clip-result" hidden><p id="clip-info" class="hint"></p><label>和视频一起发的纠错说明（可复制）<textarea id="clip-context" rows="5" maxlength="6000"></textarea></label><div class="video-controls"><button id="clip-download" class="primary" type="button">下载视频</button><button id="clip-copy" class="outline" type="button">复制纠错说明</button><button id="clip-share" class="outline" type="button" hidden>系统分享视频</button><button id="clip-retake" class="outline" type="button">重新录一段</button></div><p id="clip-message" class="hint" role="status"></p><p class="hint">下载后，在 Cindy 的学习小助手会话中添加视频附件并粘贴说明。系统分享仅在浏览器支持时提供；打开分享不代表 Cindy 已收到，请到会话里确认。网页不会自动纠错。</p></section>
+    <div id="clip-discard" class="notice" hidden><p>当前视频只保留在本页，关闭或刷新会丢失。可以先下载，或明确放弃这一段。</p><div class="video-controls"><button id="clip-stay" class="outline" type="button">继续查看</button><button id="clip-discard-confirm" class="outline" type="button">放弃视频并关闭</button></div></div>
+    <section class="clip-inbox" aria-labelledby="clip-inbox-title"><div class="section-line"><h3 id="clip-inbox-title">此浏览器保存的视频</h3><button id="clip-refresh" class="text-button" type="button">刷新本地列表</button></div><p id="clip-storage-status" class="hint" role="status">正在读取此设备的视频…</p><div id="clip-queue-list"></div></section>
+    <details class="phone-help"><summary>手机录制与手动发送说明</summary><p>用手机浏览器打开正式 HTTPS 网址；可通过浏览器菜单“添加到主屏幕”，iPhone 通常在 Safari 的分享菜单里。这里不需要安装 APK、账号连接或配对。</p><p>前后镜头在上方切换；也可用系统相机拍摄或选择相册视频。iOS 与 Android 的权限、格式和相机入口可能不同，请先录一小段，预览确认画面和声音。</p><p>切到后台或锁屏可能结束录制，请保持页面在前台。录完先等“已保存在此设备”；已保存的片段可在原浏览器、同一网址重新打开预览和下载。</p><p>下载视频并复制本页说明，回到 Cindy 的学习小助手会话，点附件选择视频，再粘贴说明发送。如果系统分享列表没有 Cindy，请使用下载后的文件。重要片段请另存，系统相机拍摄的视频也建议保留相册原件。</p></details>
+    <p class="small muted">视频单段上限24 MB，此设备最多保留5段；视频存在此浏览器 IndexedDB，不包含在练琴 JSON 备份中。浏览器清理数据、空间回收或无痕模式可能使它们丢失，重要片段请下载。网页不会自动听音评分。</p>
+  </dialog>
+  <dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-heading"><h2 id="data-title">把练习带走</h2><button class="icon-button" data-close="data-dialog" aria-label="关闭数据与备份">×</button></div><p>记录保存在当前浏览器，换设备不会自动同步。清理浏览器数据也会清除记录；可定期导出 JSON，在另一台设备手动导入。</p><p class="hint">换浏览器、域名或本地 HTML 文件地址时，也可能使用不同的存储空间。练琴数据没有账号或自动云同步；视频单独存在此浏览器IndexedDB，不包含在此JSON备份中，请另行下载。视频需要你手动附到 Cindy 发送。</p><button id="data-export" class="primary">导出 JSON 备份</button><hr><label>导入今日练琴 JSON 备份<input type="file" id="import-file" accept="application/json,.json"></label><p class="hint">导入会替换当前浏览器中的计划和记录，先导出更稳妥。进行中的练习需要先打卡；备份中的计时会以暂停状态恢复。</p><div id="import-preview" class="notice" hidden></div><button id="import-confirm" class="outline" hidden>确认替换当前记录</button><p id="data-message" role="status"></p></dialog>
+  <noscript><div class="notice danger">今日练琴需要启用 JavaScript，才能生成计划、计时和保存记录。</div></noscript>
+  <nav class="mobile-dock" aria-label="手机快捷操作"><a href="#practice">今日练习</a><button id="video-open-mobile" type="button">录视频纠错</button><a href="#history">练习记录</a></nav>
+<script>
+/* Pure, dependency-free planning and persistence contract. No network requests. */
+globalThis.GuitarCore = (() => {
+  'use strict';
+  const VERSION = 1;
+  const KEY = 'today-guitar:v1';
+  const FRETGIRL_URL = 'https://fretgirl.cn/';
+  const DEFAULT_GOAL = '翻弹《BanG Dream!》《孤独摇滚！》相关歌曲，以及动画 OP / ED';
+  const DEFAULT_OUTCOME = '先用简化声部连稳一段主歌或副歌，再逐步完整演奏一首自己选定的歌曲。';
+  const BOTTLENECKS = {timing:'拍子不稳',crossing:'换弦卡住',noise:'杂音较多',chords:'和弦换慢',tension:'手太紧'};
+  const validBpm = value => Number.isInteger(value) && value >= 20 && value <= 240;
+  const defaultBpm = (lesson,focus='balanced') => [3,4].includes(lesson)||(focus==='rhythm'&&lesson>=5)?40:50;
+  const planBpm = plan => validBpm(plan?.bpm)?plan.bpm:Number(plan?.items?.find(i=>i.id==='phrase')?.instruction.match(/(\d+)\s*BPM/i)?.[1])||defaultBpm(plan?.lesson||0,plan?.goal?.focus);
+  function withBpm(plan,bpm) {
+    if(!validBpm(bpm)) throw new Error('BPM 请填 20～240 的整数。');
+    const result=clone(plan),replace=text=>text.replace(/\d+\s*BPM/gi,`${bpm} BPM`);
+    result.bpm=bpm;result.summary=replace(result.summary);
+    result.items.forEach(i=>{i.instruction=replace(i.instruction);i.goal=replace(i.goal);});
+    return result;
+  }
+  const LESSONS = [
+    { title: '让四个音站稳', phase: '入门', summary: '50 BPM，每拍一音，把一弦 5—7—8—7 连续弹对 3 遍。',
+      instruction: '最细的一弦：食指按 5 品、无名指按 7 品、小指按 8 品，再回 7 品。50 BPM，每拍只弹一个音；一轮 4 拍，先全部下拨。每轮后松力休息 4 拍。',
+      goal: '50 BPM，一弦 5—7—8—7 连续 3 遍音对、拍稳；杂音少，手不紧。', tab: '一弦 e | 5 — 7 — 8 — 7 |\n拍数   | 1   2   3   4 |' },
+    { title: '交替拨弦，干净停音', phase: '入门', summary: '50 BPM 下、上交替，四音后能安静停住。',
+      instruction: '一弦弹 5—7—8—7，下、上、下、上拨，每拍一个音，保持小动作。四音后停 4 拍：左手放松但轻触弦，右手轻靠不用的低音弦。停音时不要把弦按成新音。',
+      goal: '50 BPM 交替拨弦连续 3 轮，音对拍稳；每轮后的 4 拍没有多余弦声。', tab: '一弦 e | 5 — 7 — 8 — 7 | 休止 4 拍 |\n拨向   | 下  上  下  上 |           |' },
+    { title: '轻轻跨过一根弦', phase: '入门', summary: '50 BPM，从一弦换到二弦，先把落点找准。',
+      instruction: '一弦 5—7—8—7 弹 4 拍，再到二弦 5—7—8—7 弹 4 拍。每拍一音、下上交替；换弦后用右手轻靠不用的弦，左手抬起时轻触旧弦消音。先停下来找准，再连接。',
+      goal: '两根弦合成 8 拍，连续 3 遍换弦准确、拍稳，旧弦不持续响。', tab: '一弦 e | 5 — 7 — 8 — 7 | ·   ·   ·   · |\n二弦 B | ·   ·   ·   · | 5 — 7 — 8 — 7 |' },
+    { title: '给伴奏留出换和弦的时间', phase: '入门', summary: '40 BPM，Em 与 Am 各保持 4 拍，慢慢换准。',
+      instruction: 'Em：五弦 2 品、四弦 2 品，其余空弦。Am：二弦 1 品、四弦 2 品、三弦 2 品，只扫五弦到一弦。40 BPM，第 1 拍轻扫一次，余下 3 拍数拍并准备下一组；先 Em 4 拍，再 Am 4 拍。必要时先无声换指。',
+      goal: 'Em → Am → Em 连续 3 轮，每次都落在第 1 拍；两种和弦能逐弦检查清楚。', tab: '拍数 | 1  2  3  4 | 1  2  3  4 |\n和弦 | Em 保持    | Am 保持    |' },
+    { title: '基础节奏：短短的乐队律动', phase: '基础', summary: '40 BPM，用 E5 试两拍八分音符，再留两拍休止。',
+      instruction: '只拨六弦空弦 + 五弦 2 品（两音 E5），其余弦轻触消音。40 BPM，每拍均匀弹两下，下上交替；弹 2 拍后休止 2 拍。先开放声音，再把右掌边缘轻放琴桥附近试轻闷音，别压到完全没音。手腕痛或紧就停。',
+      goal: '连做 3 小节，每拍两下间隔均匀，休止 2 拍干净；允许先不闷音。', tab: '拍数 | 1 & 2 & 3   4   |\nE5   | ↓ ↑ ↓ ↑ 休  休  |' },
+    { title: '把小片段连成音乐', phase: '片段', summary: '先选简化声部，慢速循环 2 小节，再逐步连接。',
+      instruction: '有谱时只选一个简化声部的 2～4 小节，降到能弹对的速度，先循环 2 小节。未选谱就用下方原创练习：50 BPM，每拍一音，一弦 5—7—8—7，接 5 持续 2 拍，再休止 2 拍。先稳定小循环，再连接相邻段落。',
+      goal: '选定的 2 小节慢速连续 3 遍音对、拍稳，休止干净；暂不追求原速和整首。', tab: '一弦 e | 5 — 7 — 8 — 7 | 5 延长  休  休 |\n拍数   | 1   2   3   4 | 1   2   3   4 |' },
+    { title: '接成一段主歌或副歌', phase: '段落', summary: '先连接两个相邻小片段，练稳一段，再延长。',
+      instruction: '有谱时选已分别练稳的两个 2～4 小节片段，先只练连接处，再以能弹对的速度连起来。未选曲时用原创 A 段（5—7—8—7，接 5 持续两拍、休两拍）和 B 段（8—7—5—7，接 5 持续两拍、休两拍）；都在一弦，每拍一音、50 BPM。A 接 B 共 4 小节。',
+      goal: '两个片段连成至少 4 小节，连续 2 遍接点不断、音对拍稳；允许降速。', tab: '原创 A | 5 7 8 7 | 5 延 休 休 |\n原创 B | 8 7 5 7 | 5 延 休 休 |' },
+    { title: '把简化声部从头连到尾', phase: '整曲', summary: '按段落顺序串起来，先完整、稳定，再慢慢接近目标速度。',
+      instruction: '已选歌且各段练稳后，列出前奏、主歌、副歌等顺序，只弹一个简化声部，按可完成的慢速从头连接。高难段可先用基础节奏或长音代替。今天只检查一个连接处，不要求一次练习学会整首。未选曲时把下方原创 A、B 按 A—A—B—A 连成 8 小节；这是一首短练习，不代表已学会目标歌曲。',
+      goal: '自己的简化段落顺序能连续走完一次，记下一个连接卡点；未选歌时完成原创 8 小节，整首歌曲目标仍待选曲后验证。', tab: '原创 A | 5 7 8 7 | 5 延 休 休 |\n原创 B | 8 7 5 7 | 5 延 休 休 |\n顺序   | A → A → B → A     |' }
+  ];
+  const ROUTES = {
+    balanced: { label: '综合翻弹', lessons: [0,1,2,3,4,5,6,7], foundation: '稳拍、换弦与和弦节奏', detail: '同时打好旋律和节奏基础，再把喜欢的歌分段连起来。' },
+    melody: { label: '旋律 / 主音', lessons: [0,1,2,5,6,7], foundation: '音准落点、交替拨弦与换弦', detail: '优先把单音旋律弹清楚、拍子弹稳；增加短句与换弦的练习比重。' },
+    rhythm: { label: '节奏 / 伴奏', lessons: [3,1,4,5,6,7], foundation: '和弦转换、消音与休止节奏', detail: '优先把和弦换准、节奏停干净，再把伴奏声部连成段落。' }
+  };
+  function goalRoute(profile) {
+    const mode = profile.focusMode || 'auto', text = profile.longGoal || '';
+    const melody = /旋律|主音|单音|solo|lead/i.test(text);
+    const rhythm = /伴奏|节奏吉他|和弦|扫弦|rhythm/i.test(text);
+    const focus = mode !== 'auto' ? mode : melody && !rhythm ? 'melody' : rhythm && !melody ? 'rhythm' : 'balanced';
+    return { focus, ...ROUTES[focus], source: mode !== 'auto' ? '按你选择的练习重点' : melody || rhythm ? '按目标中的声部关键词' : '目标未限定声部，采用综合翻弹路线' };
+  }
+  const stageOf = lesson => lesson < 5 ? 0 : lesson - 4;
+  function roadmap(profile, lesson = profile.lesson) {
+    const route = goalRoute(profile), index = stageOf(lesson);
+    return [
+      { title: route.foundation, criterion: '慢速音对、拍稳，自己确认基础动作干净。' },
+      { title: '循环 2～4 小节', criterion: '选简化声部，能连续 3 遍弹对同一小段。' },
+      { title: '连成主歌 / 副歌', criterion: '相邻小片段连起来，接点不断，慢速走稳。' },
+      { title: '完整演奏简化声部', criterion: (profile.goalOutcome||'按歌曲段落顺序连完，再逐步接近目标速度。')+(validBpm(profile.targetBpm)?` 你设定的长期目标速度：${profile.targetBpm} BPM；不自动提速。`:'') }
+    ].map((step,n)=>({...step,status:n === index ? 'current' : n < index ? 'prior' : 'future'}));
+  }
+  function purposeFor(id, focus, lesson) {
+    const phrase = [
+      '先让每个音落在拍上，后面才接得上歌曲里的旋律和乐队节奏。',
+      '交替拨弦与停音让连续音符更均匀，减少歌曲休止处的杂音。',
+      '旋律常要换弦；先把落点和旧弦消音练稳，才不会在乐句中断开。',
+      '和弦转换是伴奏连接的基础，先给手指留时间，再逐步缩短空档。',
+      '强力和弦、八分音符和休止，直接用于乐队歌曲的节奏声部。',
+      '把基础动作放进 2～4 小节循环，开始向歌曲的简化声部靠近。',
+      '练相邻片段的接点，才能从孤立短句走向一段主歌或副歌。',
+      '按段落顺序连接，把分别练过的部分组织成完整的简化演奏。'
+    ];
+    return {
+      prep: '先让音高与手的状态可靠，后面练到的旋律或和弦才有意义。',
+      tech: focus === 'rhythm' ? '给目标歌曲的伴奏准备稳定的换和弦、拨弦与停音动作。' : focus === 'melody' ? '为目标歌曲的旋律准备均匀拨弦和干净换弦，减少连音时的卡顿。' : '维护歌曲翻弹都会用到的稳拍、拨弦与消音基础。',
+      phrase: phrase[lesson],
+      song: focus === 'rhythm' ? '把和弦与停顿放进一个可循环的小伴奏，逐步换成目标曲目的简化节奏声部。' : '把基础短句当作音乐片段练，之后可以换成目标歌曲里对应的一小段。',
+      link: '今天练过的片段也要练连接处，后面才连得成长段落。',
+      rest: '让双手放松，避免为了长期目标一次练得过紧或疲劳。',
+      review: '找出阻碍目标的一个具体卡点，给下次短练留下起点。'
+    }[id] || '为当前阶段的小目标服务。';
+  }
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function localDate(value = Date.now()) {
+    const d = new Date(value);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  const uid = () => globalThis.crypto?.randomUUID?.() || `g-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  function initial() { return { schemaVersion: VERSION, revision: 0, profile: { longGoal: DEFAULT_GOAL,goalOutcome:DEFAULT_OUTCOME,targetBpm:null,tempoByLesson:{}, focusMode: 'auto', goalRevision: 1, song: '', section: '', lesson: 0, budget: 30 }, plans: {}, current: null, records: [] }; }
+  function fitAllocation(alloc, budget) {
+    if (budget === alloc.reduce((n,i)=>n+i[1],0)) return alloc;
+    if (budget === 1) return [['phrase',1]];
+    if (budget === 2) return [['phrase',1],['review',1]];
+    const available = budget - alloc.length, weight = alloc.reduce((n,i)=>n+i[1],0);
+    const rows = alloc.map(([id,minutes],index)=>({id,index,value:1+Math.floor(available*minutes/weight),remainder:available*minutes/weight%1}));
+    const extra = budget - rows.reduce((n,i)=>n+i.value,0);
+    [...rows].sort((a,b)=>b.remainder-a.remainder||a.index-b.index).slice(0,extra).forEach(i=>i.value++);
+    return rows.map(i=>[i.id,i.value]);
+  }
+  function createPlan(date, budget, profile, lesson = profile.lesson) {
+    const course = LESSONS[lesson];
+    const route = goalRoute(profile);
+    const tasks = {
+      prep: { title: '调音，放松手', instruction: '标准调弦：从最粗到最细 E A D G B E。用自己的调音器检查；坐稳、肩膀放松，先轻弹空弦。短练先确认今天要用的弦；手痛就停。', goal: '要用的弦调准；双手能轻松发声。' },
+      tech: { title: lesson === 3 ? '先无声换指，再逐弦检查' : '慢拨与消音热身', instruction: lesson === 3 ? '不扫弦，慢慢做 Em → Am。手指贴近指板移动；每换一次，逐根轻拨检查。不要为了赶拍捏紧琴颈。' : '用一弦 5 品，50 BPM 每拍一音，下上交替 4 拍，再安静停 4 拍。左手放松轻触弦；右手轻靠不用的低音弦。', goal: lesson === 3 ? '慢换 5 次，手不僵；每根要响的弦都清楚。' : '3 轮拨弦均匀，停下来时没有多余弦声。' },
+      phrase: { title: course.title, instruction: course.instruction, goal: course.goal, tab: course.tab },
+      song: { title: profile.song ? `片段练习 · ${profile.song}` : '原创短句，先当作一小段歌', instruction: profile.song ? `记录曲目：${profile.song}；位置：${profile.section || '尚未指定'}。已有谱时只取简化声部的 2 小节，降速练。还没选好谱或指法，就继续用下方原创短句：50 BPM，每拍一音，一轮后休息 4 拍。` : '还没有选曲也能练：50 BPM，每拍一音，弹下方原创短句，一轮后休息 4 拍。想象是在接乐队的一小句；先把音和停顿弹清楚。之后可以替换成动漫歌曲的简化声部。', goal: '同一小段连续 3 遍音对、拍稳；允许降速和简化。', tab: course.tab },
+      link: { title: '把两轮接起来', instruction: '沿用本课短句或和弦，连做两轮，再停下来放松 4 拍。发现卡点，就只取前后两个音或两个和弦慢练；最后再接回两轮。', goal: '两轮之间不用重新找位置；自己能指出一个需要再练的地方。' },
+      rest: { title: '放下琴，休息 5 分钟', instruction: '离开琴颈，放松肩颈和双手，喝口水。这是计划内休息，计时可继续；临时有事请点暂停。', goal: '手和肩膀放松后再继续。', rest: true },
+      review: { title: '回放一次，记下下次起点', instruction: '轻松重弹今天最短的一段，看看哪里比刚开始顺。结束时自己勾选目标，记下卡住的位置和下次从哪里开始；没达到目标也能打卡。', goal: '能说出这次的一个卡点或进步，并留下下次起点。' }
+    };
+    const allocations = {
+      5: [['prep',1],['phrase',3],['review',1]],
+      15: [['prep',2],['tech',3],['phrase',7],['review',3]],
+      30: [['prep',3],['tech',7],['phrase',12],['song',6],['review',2]],
+      60: [['prep',4],['tech',10],['phrase',14],['rest',5],['song',16],['link',8],['review',3]]
+    };
+    if (route.focus === 'melody') {
+      allocations[15]=[['prep',1],['tech',3],['phrase',9],['review',2]];
+      allocations[30]=[['prep',2],['tech',5],['phrase',15],['song',6],['review',2]];
+      allocations[60]=[['prep',3],['tech',9],['phrase',20],['rest',5],['song',14],['link',7],['review',2]];
+      tasks.tech.title='旋律准备：交替拨弦与换弦';
+      tasks.tech.instruction='50 BPM，每拍一音，一弦 5—7—8—7，下上交替；再到二弦 5 品轻拨 4 拍。先停下来找准换弦落点，再接上。左手放松轻触旧弦，右手靠住不用的低音弦。';
+      tasks.tech.goal='连续 3 轮，换到二弦时不碰错弦，旧弦没有多余声音。';
+    }
+    if (route.focus === 'rhythm') {
+      allocations[15]=[['prep',2],['tech',5],['phrase',6],['review',2]];
+      allocations[30]=[['prep',3],['tech',11],['phrase',8],['song',6],['review',2]];
+      allocations[60]=[['prep',4],['tech',16],['phrase',10],['rest',5],['song',14],['link',8],['review',3]];
+      tasks.tech={title:'伴奏准备：慢换 Em / Am，停干净',instruction:'先按本课指法或熟悉的 Em / Am 无声换指 5 次；再以 40 BPM，每个和弦只在第 1 拍扫一次，数到第 4 拍再换。Am 从五弦扫到一弦。停下来时左手轻触弦，右手辅助消音；逐根检查发声。',goal:'Em 与 Am 慢换 5 次，发声清楚；扫后能安静停住。'};
+      const chordTab='拍数 | 1 2 3 4 | 1 2 3 4 |\n和弦 | Em 保持 | Am 保持 |';
+      if(lesson >= 5) {
+        const phase = lesson===5?'有谱时只取简化伴奏声部的 2 小节，降到能换准的速度循环。':'有谱时先把相邻的两个伴奏小片段分别弹稳，再练连接处；'+(lesson===7?'按歌曲段落顺序连接简化声部，今天先检查一个接点。':'把两段接成至少 4 小节。');
+        const fallback = lesson===5?'Em → Am，共 2 小节。':lesson===6?'Em → Am → Em → Am，共 4 小节。':'Em → Am 连做 4 组，共 8 小节；这是一段原创练习，不代表已学会目标歌曲。';
+        tasks.phrase={...tasks.phrase,instruction:`${phase}未选好谱时练 Em（五弦2品、四弦2品）/ Am（二弦1品、四弦2品、三弦2品），每个和弦保持 4 拍；40 BPM，每小节第 1 拍轻扫，Am 只扫五弦至一弦。${fallback}休止时双手辅助消音，允许降速。`,tab:lesson===5?chordTab:lesson===6?'小节 | 1   2   3   4  |\n和弦 | Em  Am  Em  Am |\n每小节 4 拍，仅第 1 拍轻扫。':'小节 | 1  2  3  4  5  6  7  8 |\n和弦 | Em Am Em Am Em Am Em Am |\n每小节 4 拍，仅第 1 拍轻扫。'};
+      }
+      tasks.song={title:profile.song?`伴奏片段 · ${profile.song}`:'原创两小节伴奏：Em → Am',instruction:`${profile.song?`记录曲目：${profile.song}；位置：${profile.section||'尚未指定'}。有谱时取简化节奏声部的两小节，降到能换准的速度。`:''}未选好谱时练 Em（五弦2品、四弦2品）和 Am（二弦1品、四弦2品、三弦2品），各 4 拍、40 BPM，每小节第 1 拍轻扫一次；Am 只扫五弦至一弦。两小节后停 4 拍，左手轻触弦、右手辅助消音。`,goal:'两小节慢速连做 3 遍，和弦落在第 1 拍，休止干净。',tab:chordTab};
+    }
+    if(route.focus!=='rhythm' && [3,4].includes(lesson)) tasks.song={title:profile.song?`片段练习 · ${profile.song}`:lesson===3?'原创伴奏：Em → Am':'原创节奏：E5 与休止',instruction:`${profile.song?`记录曲目：${profile.song}；位置：${profile.section||'尚未指定'}。已有谱时取简化声部的两小节，降到能弹对的速度。`:''}未选好谱时，继续把本课动作当作一个小片段：${course.instruction}一轮后放松，再重复。`,goal:course.goal,tab:course.tab};
+    const standard = allocations[budget] || allocations[budget<15?5:budget<30?15:budget<60?30:60];
+    const goal = {text:profile.longGoal,outcome:profile.goalOutcome||'',targetBpm:profile.targetBpm||null,focus:route.focus,revision:profile.goalRevision||1};
+    const plan={ id: uid(), date, lesson, budget, goal, song: profile.song, section: profile.section, summary: tasks.phrase.goal, items: fitAllocation(standard,budget).map(([id,minutes]) => ({id,minutes,...tasks[id],...(id==='rest'?{title:`放下琴，休息 ${minutes} 分钟`}:{}),purpose:purposeFor(id,route.focus,lesson)})) };
+    return withBpm(plan,validBpm(profile.tempoByLesson?.[lesson])?profile.tempoByLesson[lesson]:defaultBpm(lesson,route.focus));
+  }
+  function coreIds(plan) {const candidates=plan.items.filter(i=>!i.rest&&!['prep','review'].includes(i.id)&&!i.id.startsWith('focus_'));return candidates.some(i=>i.id==='phrase')?['phrase']:candidates.length?[candidates[0].id]:[];}
+  function coreReached(record) {const ids=coreIds(record.plan);return ids.length>0&&ids.every(id=>record.assessments[id]==='met');}
+  function feedbackPlan(plan,record) {
+    const next=clone(plan),focus=next.goal?.focus||'balanced';
+    let codes=(record?.bottlenecks||[]).filter(code=>Object.hasOwn(BOTTLENECKS,code)&&!(focus==='melody'&&code==='chords')&&!(focus==='rhythm'&&code==='crossing'));
+    const ranking=next.lesson===3?['tension','chords','timing','noise','crossing']:next.lesson===2?['tension','crossing','timing','noise','chords']:['tension','timing','noise','crossing','chords'];
+    codes=[...new Set(codes)].sort((a,b)=>ranking.indexOf(a)-ranking.indexOf(b));
+    const spare=next.items.filter(i=>!i.rest).reduce((sum,i)=>sum+Math.max(0,i.minutes-1),0),minutes=Math.min(next.budget>=30?6:next.budget>=15?3:1,spare);
+    if(!codes.length||minutes<1)return next;
+    codes=codes.slice(0,minutes>=2&&next.budget>=15?2:1);
+    const drills={
+      timing:{title:'卡点慢练：把拍子数清楚',instruction:'先把动作简化：左手轻触弦消音，50 BPM 每拍只轻拨一下，一边数 1、2、3、4，再安静数 4 拍。做稳后接回本课最短的一句。',goal:'连续 3 轮落在拍上，停顿也能继续数拍。'},
+      crossing:{title:'卡点慢练：只练换弦前后两音',instruction:'先找一弦 7 品和二弦 5 品。50 BPM，每拍一个音，慢慢交替；左手松开后轻触旧弦，右手避免碰到邻弦。做稳再接回本课短句。',goal:'换弦前后两音连续 3 轮落点正确、拍稳，旧弦不乱响。'},
+      noise:{title:'卡点慢练：拨一下，再停干净',instruction:'一弦 5 品，每拍轻拨一次，50 BPM。弹 4 拍后左手放松但轻触弦，右手轻靠不用的低音弦，安静停 4 拍。回到本课时继续留意多余弦声。',goal:'连续 3 轮，休止时没有明显多余弦声。'},
+      chords:{title:'卡点慢练：Em / Am 先无声换指',instruction:'Em：五弦2品、四弦2品。Am：二弦1品、四弦2品、三弦2品。先无声慢换 5 次，再逐根轻拨检查；40 BPM，每个和弦只在第 1 拍轻扫，数满 4 拍后再换，Am 只扫五弦至一弦。',goal:'先把 5 次慢换做清楚，再连续 3 轮在第 1 拍落下。'},
+      tension:{title:'卡点放松：小动作、轻用力',instruction:'先放下琴、松开双手和肩膀 30 秒。再只用刚好能发声的力弹 4 拍，放松 4 拍。动作放小；若出现疼痛、麻木或持续不适，就停止练习，不追求完成时长。',goal:'能察觉并主动放松多余用力；不适时及时停下。'}
+    };
+    let remaining=minutes;
+    for(const id of ['tech','song','phrase','link','prep','review']){const item=next.items.find(i=>i.id===id);if(item){const take=Math.min(remaining,Math.max(0,item.minutes-1));item.minutes-=take;remaining-=take;}}
+    const extras=codes.map((code,n)=>({id:`focus_${code}`,minutes:Math.floor(minutes/codes.length)+(n<minutes%codes.length?1:0),...drills[code],purpose:`根据你上次反馈的“${BOTTLENECKS[code]}”，先拆小动作，再回到长期目标的本课练习。`}));
+    const index=next.items.findIndex(i=>i.id==='phrase');next.items.splice(index<0?0:index,0,...extras);
+    next.adaptation={sourceId:record.id,date:record.date,codes};
+    return withBpm(next,planBpm(plan));
+  }
+  function dailyPlan(state,date,budget=state.profile.budget,lesson=state.profile.lesson) {
+    const base=createPlan(date,budget,state.profile,lesson);
+    const latest=[...state.records].filter(r=>r.actualMs>0&&Array.isArray(r.bottlenecks)).sort((a,b)=>b.endedAt-a.endedAt)[0];
+    return feedbackPlan(base,latest);
+  }
+  function setTempo(state,date,bpm,now=Date.now()) {
+    if(!validBpm(bpm))throw new Error('BPM 请填 20～240 的整数。');
+    const current=state.current;if(current?.status==='review')throw new Error('请先返回已暂停练习，再调整速度。');
+    const plan=current?.plan||state.plans[date];if(!plan)throw new Error('请先生成今天的计划。');
+    state.profile.tempoByLesson ||= {};state.profile.tempoByLesson[plan.lesson]=bpm;
+    if(current){current.tempoEvents ||= [{atMs:0,bpm:planBpm(plan)}];if(current.tempoEvents.at(-1).bpm!==bpm)current.tempoEvents.push({atMs:elapsed(current,now),bpm});current.plan=withBpm(plan,bpm);}
+    else state.plans[date]=withBpm(plan,bpm);
+  }
+  function lastStable(state,lesson) {const focus=goalRoute(state.profile).focus;return [...state.records].filter(r=>r.plan.lesson===lesson&&r.plan.goal?.focus===focus&&validBpm(r.stableBpm)).sort((a,b)=>b.endedAt-a.endedAt)[0]?.stableBpm||null;}
+  function fretGirlGuide(plan, item) {
+    if (!['tech','phrase','song','link'].includes(item.id) || item.rest) return null;
+    const focus=plan.goal?.focus||'balanced', lesson=plan.lesson;
+    const baseline=createPlan(plan.date,plan.budget,{longGoal:plan.goal?.text||DEFAULT_GOAL,focusMode:focus,goalRevision:plan.goal?.revision||1,tempoByLesson:{[lesson]:planBpm(plan)},song:plan.song,section:plan.section,lesson,budget:30}).items.find(i=>i.id===item.id);
+    const custom=!baseline || baseline.instruction!==item.instruction || (baseline.tab||'')!==(item.tab||'');
+    const common={href:FRETGIRL_URL,comeback:item.goal,optional:true,access:'配合原站指板、基础和弦库与基础乐理；无需为本页任务开通 Pro，实际权限以原站为准。'};
+    if(custom) return {...common,key:'custom',title:'按你的任务查指板或和弦',steps:['打开原站，若出现开始画面，点“点击任意处开始练琴”。','本条任务与当前内置示例不同。根据你自己的指法或谱，在原站指板／“和弦库”中查对应位置，不套用其他课的设置。','原站不会自动读取这里的曲名、改动或目标；找不到合适工具时，直接按本页说明练。'],extra:'工具只作查阅，不替你改任务或判分。'};
+    const chord=item.id==='tech'?(focus==='rhythm'||(focus!=='melody'&&lesson===3)):lesson===3||(focus==='rhythm'&&(lesson>=5||item.id==='song'));
+    const power=lesson===4&&item.id!=='tech'&&!chord;
+    const crossing=(lesson===2&&item.id!=='tech')||(item.id==='tech'&&focus==='melody');
+    if(chord) return {...common,key:'chords',title:'对照 Em / Am 的开放把位',steps:['进入原站练琴界面，打开“和弦库”，分别查找 Em 和 Am。','优先对照开放把位：Em 是五弦2品、四弦2品；Am 是二弦1品、四弦2品、三弦2品。原站若显示别的把位，先不要照搬大横按版本。','只确认手指落点与发声弦，再回到实琴按本页的拍数换和弦。原站没有对应免费按法时，直接用上面写出的指法。'],extra:lesson>=5?'先把小片段连接起来，再按自己的谱逐步延长；这里不会替你在原站生成目标歌曲。':'想补概念时可打开原站“吉他乐理”查基础和弦，当前不必学习全部课程。'};
+    if(power) return {...common,key:'power',title:'看清 E5 的两根发声弦',steps:['进入原站指板；为看全品位，可把“音阶”选为“半音阶”。这里只借它找落点，不要求背音阶。','对照六弦空弦与五弦2品：这两音组成这里的 E5。实琴只拨这两根弦，其余弦消音。','回到实琴按本页节奏练两拍弹奏、两拍休止；3D 画面不能判断你的消音或闷音是否正确。'],extra:'需要理解拍子和休止时，可去“吉他乐理”查相关基础概念；没有对应条目也可直接按本页数拍练。'};
+    if(crossing) return {...common,key:'crossing',title:'先找准一弦与二弦的落点',steps:['进入原站指板，把“音阶”选择为“半音阶”，便于看全今天用到的品位。','先定位最细的一弦5、7、8品，再定位二弦'+(item.id==='tech'?'5品。':'5、7、8品。')+'只看换弦前后两个落点，不要求背整套指板。','这条练习主要练换弦，并不要求所有音属于同一个自然小调。回到实琴后先慢慢换准，再按本页节奏连接。'],extra:'只对照弦号与品位；是否碰错弦、是否有杂音仍由你自己检查。'};
+    return {...common,key:'single-string',title:item.id==='tech'?'看清一弦5品，再练拨弦停音':'把今天的短句放到指板上看',steps:['进入原站练琴界面；在“主音”选 A、“音阶”选“自然小调”，仅用来观察本课这一小段。',item.id==='tech'?'找到最细的一弦5品，确认位置后就回到实琴练小幅度拨弦和停音。':'找到最细的一弦5、7、8品，对应 A、B、C。沿着本页短句的顺序找落点，不要求现在记住整套音阶。','回到实琴按本页的拨法、拍数和休止练。若你已经选曲，工具只帮你看指板，曲谱和段落仍以你自己选择的为准。'],extra:'原站是视觉参考；不会自动播放这里的原创短句，也不会替本页评分。'};
+  }
+  const totalMinutes = plan => plan.items.reduce((sum, i) => sum + i.minutes, 0);
+  const elapsed = (current, now = Date.now()) => current ? current.accumulatedMs + (current.segmentStartedAt === null ? 0 : Math.max(0, now - current.segmentStartedAt)) : 0;
+  function pause(current, now = Date.now()) {
+    return { ...current, accumulatedMs: elapsed(current,now), segmentStartedAt: null, status: current.status === 'review' ? 'review' : 'paused' };
+  }
+  function begin(plan, now = Date.now()) {
+    return { id: uid(), date: plan.date, plan: clone(plan), startedAt: now, endedAt: null, accumulatedMs: 0, segmentStartedAt: now, status: 'running', assessments: {},bottlenecks:[],stableBpm:null,tempoEvents:[{atMs:0,bpm:planBpm(plan)}], note: '', stuck: '', next: '', timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, offsetMinutes: new Date(now).getTimezoneOffset() };
+  }
+  function finish(state, now = Date.now()) {
+    if (!state.current) return null;
+    const current = pause(state.current,now);
+    const existing = state.records.find(r => r.id === current.id);
+    if (existing) { state.current = null; return existing; }
+    const assessed = current.plan.items.filter(i => !i.rest);
+    const passed=coreReached(current);
+    const record = { id: current.id, date: current.date, plan: clone(current.plan), plannedMinutes: totalMinutes(current.plan), actualMs: current.accumulatedMs, startedAt: current.startedAt, endedAt: current.endedAt || now, timeZone: current.timeZone, offsetMinutes: current.offsetMinutes, assessments: clone(current.assessments),assessmentVersion:2,coreReached:passed, goalReached:passed,bottlenecks:clone(current.bottlenecks||[]),stableBpm:current.stableBpm||null,practiceBpm:planBpm(current.plan),tempoEvents:clone(current.tempoEvents||[{atMs:0,bpm:planBpm(current.plan)}]), note: current.note, stuck: current.stuck, next: current.next };
+    state.records.push(record);
+    state.current = null;
+    return record;
+  }
+  function progress(state, lesson) {
+    const focus=goalRoute(state.profile).focus;
+    const records = state.records.filter(r => r.plan.lesson === lesson && r.actualMs > 0&&(lesson<5||r.plan.goal?.focus===focus));
+    const passed=records.filter(coreReached),metDays = new Set(passed.map(r => r.date)).size;
+    const path = goalRoute(state.profile).lessons, next = path[path.indexOf(lesson)+1];
+    return { practices: records.length, metDays,coreSuccesses:passed.length, ready: passed.length>0 && path.includes(lesson) && next !== undefined, next };
+  }
+  function changeGoal(state, text, focusMode, date = localDate(),options={}) {
+    if (!text.trim() || text.length > 300 || !['auto','balanced','melody','rhythm'].includes(focusMode)) throw new Error('请写下长期目标，并选择有效的练习重点。');
+    const budget = state.plans[date]?.budget || state.profile.budget;
+    state.profile.longGoal = text.trim();state.profile.focusMode = focusMode;state.profile.goalRevision = (state.profile.goalRevision||1)+1;
+    if(options.outcome!==undefined){if(typeof options.outcome!=='string'||options.outcome.length>400)throw new Error('演奏效果请控制在400字以内。');state.profile.goalOutcome=options.outcome.trim();}
+    if(options.targetBpm!==undefined){if(options.targetBpm!==null&&!validBpm(options.targetBpm))throw new Error('目标 BPM 请填20～240的整数，或留空。');state.profile.targetBpm=options.targetBpm;}
+    const route = goalRoute(state.profile);
+    if (!route.lessons.includes(state.profile.lesson)) state.profile.lesson = route.lessons.find(n=>progress(state,n).coreSuccesses<1) ?? route.lessons.at(-1);
+    state.plans[date] = dailyPlan(state,date,budget);
+    // current.plan is a frozen snapshot: a new goal never rewrites running practice or history.
+    return route;
+  }
+  function formatDuration(ms) {
+    if (ms > 0 && ms < 1000) return '不足 1 秒';
+    const seconds = Math.floor(Math.max(0,ms) / 1000);
+    return seconds >= 60 ? `${Math.floor(seconds/60)} 分 ${seconds%60} 秒` : `${seconds} 秒`;
+  }
+  function validate(value) {
+    const fail = () => { throw new Error('文件内容或版本不符合今日练琴 V1 格式，原记录没有被替换。'); };
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+    const str = (v,max=2000) => typeof v === 'string' && v.length <= max;
+    const num = (v,max=1e15) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+    const date = v => str(v,10) && /^\d{4}-\d{2}-\d{2}$/.test(v) && localDate(new Date(`${v}T12:00:00`).getTime()) === v;
+    const lesson = v => Number.isInteger(v) && v >= 0 && v < LESSONS.length;
+    const goal = g => obj(g) && str(g.text,300) && Object.hasOwn(ROUTES,g.focus) && Number.isSafeInteger(g.revision) && g.revision>0 && (g.outcome===undefined||str(g.outcome,400)) && (g.targetBpm===undefined||g.targetBpm===null||validBpm(g.targetBpm));
+    const plan = p => obj(p) && str(p.id,100) && date(p.date) && lesson(p.lesson) && num(p.budget,240) && p.budget >= 1 && (p.goal === undefined || goal(p.goal)) && str(p.song,120) && str(p.section,120) && str(p.summary,500) && Array.isArray(p.items) && p.items.length > 0 && p.items.length <= 20 && new Set(p.items.map(i=>i.id)).size === p.items.length && p.items.every(i => obj(i) && str(i.id,100) && str(i.title,150) && str(i.instruction,2000) && str(i.goal,1000) && (i.purpose === undefined || str(i.purpose,1000)) && (i.tab === undefined || str(i.tab,2000)) && (i.rest === undefined || typeof i.rest === 'boolean') && num(i.minutes,120) && Number.isInteger(i.minutes) && i.minutes >= 1) && totalMinutes(p) === p.budget;
+    const assessments = (a,p) => obj(a) && Object.entries(a).every(([k,v]) => p.items.some(i => i.id === k && !i.rest) && ['met','working','unrated'].includes(v));
+    const notes = r => str(r.note,500) && str(r.stuck,300) && str(r.next,300);
+    const feedback = r => (r.bottlenecks===undefined||Array.isArray(r.bottlenecks)&&r.bottlenecks.length<=5&&new Set(r.bottlenecks).size===r.bottlenecks.length&&r.bottlenecks.every(c=>Object.hasOwn(BOTTLENECKS,c))) && (r.stableBpm===undefined||r.stableBpm===null||validBpm(r.stableBpm)) && (r.practiceBpm===undefined||validBpm(r.practiceBpm)) && (r.tempoEvents===undefined||Array.isArray(r.tempoEvents)&&r.tempoEvents.length>0&&r.tempoEvents.length<=1000&&r.tempoEvents.every((e,n,a)=>obj(e)&&validBpm(e.bpm)&&num(e.atMs)&&(n===0||e.atMs>=a[n-1].atMs)&&(r.actualMs===undefined||e.atMs<=r.actualMs)));
+    if (!obj(value) || value.schemaVersion !== VERSION || !obj(value.profile) || !str(value.profile.longGoal,300) || !str(value.profile.song,120) || !str(value.profile.section,120) || !lesson(value.profile.lesson) || ![5,15,30,60].includes(value.profile.budget) || !obj(value.plans) || Object.keys(value.plans).length > 10000 || !Object.entries(value.plans).every(([d,p])=>date(d)&&plan(p)&&p.date===d) || !Array.isArray(value.records) || value.records.length > 20000 || !num(value.revision)) fail();
+    if (value.profile.focusMode !== undefined && !['auto','balanced','melody','rhythm'].includes(value.profile.focusMode)) fail();
+    if (value.profile.goalRevision !== undefined && (!Number.isSafeInteger(value.profile.goalRevision) || value.profile.goalRevision<1)) fail();
+    if(value.profile.goalOutcome!==undefined&&!str(value.profile.goalOutcome,400)||value.profile.targetBpm!==undefined&&value.profile.targetBpm!==null&&!validBpm(value.profile.targetBpm))fail();
+    if(value.profile.tempoByLesson!==undefined&&(!obj(value.profile.tempoByLesson)||!Object.entries(value.profile.tempoByLesson).every(([k,v])=>String(Number(k))===k&&lesson(Number(k))&&validBpm(v))))fail();
+    const plans=[...Object.values(value.plans),...value.records.map(r=>r.plan),...(value.current?[value.current.plan]:[])];
+    if(plans.some(p=>p.bpm!==undefined&&!validBpm(p.bpm)||p.adaptation!==undefined&&(!obj(p.adaptation)||!str(p.adaptation.sourceId,100)||!date(p.adaptation.date)||!Array.isArray(p.adaptation.codes)||!p.adaptation.codes.every(c=>Object.hasOwn(BOTTLENECKS,c)))))fail();
+    if (new Set(value.records.map(r => r.id)).size !== value.records.length) fail();
+    for (const r of value.records) {
+      if (!obj(r) || !str(r.id,100) || !date(r.date) || !plan(r.plan) || r.date !== r.plan.date || r.plannedMinutes !== r.plan.budget || !num(r.actualMs) || !num(r.startedAt) || !num(r.endedAt) || !str(r.timeZone,100) || typeof r.offsetMinutes !== 'number' || !Number.isFinite(r.offsetMinutes) || !assessments(r.assessments,r.plan) || !notes(r) || !feedback(r) || typeof r.goalReached !== 'boolean' || (r.assessmentVersion===2?r.goalReached!==coreReached(r)||r.coreReached!==r.goalReached:r.assessmentVersion!==undefined||r.goalReached!==r.plan.items.filter(i=>!i.rest).every(i=>r.assessments[i.id] === 'met'))) fail();
+    }
+    const c = value.current;
+    if (c !== null && (!obj(c) || !str(c.id,100) || !date(c.date) || !plan(c.plan) || c.date !== c.plan.date || !num(c.startedAt) || !(c.endedAt === null || num(c.endedAt)) || !num(c.accumulatedMs) || !(c.segmentStartedAt === null || num(c.segmentStartedAt)) || !['running','paused','review'].includes(c.status) || (c.status === 'running') !== (c.segmentStartedAt !== null) || !str(c.timeZone,100) || !Number.isFinite(c.offsetMinutes) || !assessments(c.assessments,c.plan) || !notes(c))) fail();
+    if(c&&!feedback(c))fail();
+    // JSON-only cloning discards foreign prototypes. Every rendered string uses textContent.
+    return clone(value);
+  }
+  function exportState(state, now = Date.now()) {
+    const data = clone(state);
+    if (data.current) data.current = pause(data.current,now);
+    return { app: 'today-guitar', backupVersion: 1, exportedAt: new Date(now).toISOString(), state: data };
+  }
+  function importBackup(data) {
+    if (!data || data.app !== 'today-guitar' || data.backupVersion !== 1) throw new Error('这不是今日练琴 V1 的 JSON 备份。');
+    const result = validate(data.state);
+    if (result.current) result.current = pause(result.current, result.current.segmentStartedAt || Date.now());
+    return result;
+  }
+  return { VERSION, KEY, DEFAULT_GOAL,DEFAULT_OUTCOME,BOTTLENECKS,validBpm,defaultBpm,planBpm,withBpm,setTempo,lastStable,coreIds,coreReached,feedbackPlan,dailyPlan, FRETGIRL_URL, LESSONS, ROUTES, goalRoute, roadmap, purposeFor, fretGirlGuide, changeGoal, clone, localDate, uid, initial, createPlan, totalMinutes, elapsed, pause, begin, finish, progress, formatDuration, validate, exportState, importBackup };
+})();
+if (typeof module !== 'undefined') module.exports = globalThis.GuitarCore;
+
+/* Manual clips only. Video bytes live in IndexedDB; this module has no network client. */
+globalThis.GuitarDelivery = (() => {
+  'use strict';
+  const DB_NAME='today-guitar-clips-v1', MANUAL_ONLY=true;
+  const MAX_BYTES=24*1024*1024, MAX_COUNT=5, MAX_TOTAL=120*1024*1024;
+  const manualLabel=record=>!record.state||record.state==='local'?'手动发送，未上传':'手动发送 · 本版未上传';
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const uid=()=>crypto.randomUUID();
+  async function digest(blob){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');}
+  class ClipStore {
+    constructor(name=DB_NAME){this.name=name;this.opening=null;}
+    open(){
+      if(this.opening)return this.opening;
+      this.opening=new Promise((resolve,reject)=>{
+        if(!globalThis.indexedDB){reject(new Error('当前浏览器不能保存视频，请先下载保留。'));return;}
+        const request=indexedDB.open(this.name,1);
+        request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('clips'))request.result.createObjectStore('clips',{keyPath:'id'});};
+        request.onblocked=()=>reject(new Error('视频存储正在被其他标签页使用，请关闭旧页面后再试。'));
+        request.onerror=()=>reject(new Error('视频存储不可用，请下载保留；无痕模式或空间不足也可能导致失败。'));
+        request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();this.opening=null;};resolve(db);};
+      }).catch(error=>{this.opening=null;throw error;});return this.opening;
+    }
+    async transaction(mode,fn){const db=await this.open();return new Promise((resolve,reject)=>{const tx=db.transaction('clips',mode);let result;try{fn(tx.objectStore('clips'),v=>{result=v;},tx);}catch(error){tx.abort();reject(error);return;}tx.oncomplete=()=>resolve(result);tx.onabort=tx.onerror=()=>reject(new Error(tx.error?.name==='QuotaExceededError'?'此设备空间不足，视频未能保存，请先下载。':'视频保存失败，请先下载保留。'));});}
+    list(){return this.transaction('readonly',(store,set)=>{const req=store.getAll();req.onsuccess=()=>set(req.result.sort((a,b)=>b.createdAt-a.createdAt));});}
+    get(id){return this.transaction('readonly',(store,set)=>{const req=store.get(id);req.onsuccess=()=>set(req.result||null);});}
+    add(record){return this.transaction('readwrite',(store,set,tx)=>{const req=store.getAll();req.onsuccess=()=>{const rows=req.result;if(rows.length>=MAX_COUNT||rows.reduce((n,r)=>n+r.blob.size,0)+record.blob.size>MAX_TOTAL){tx.abort();return;}store.add(record);set(record);};});}
+    put(record){return this.transaction('readwrite',(store,set)=>{store.put(record);set(record);});}
+    remove(id){return this.transaction('readwrite',store=>store.delete(id));}
+    async close(){if(this.opening)(await this.opening).close();this.opening=null;}
+  }
+  class ClipQueue {
+    constructor(store=new ClipStore(),receiver=null,changed=()=>{}){this.store=store;this.changed=changed;this.jobs=new Map();}
+    async add(blob,name,context,text,autoSend=false){
+      if(!blob.size||blob.size>MAX_BYTES)throw new Error('请选择24 MB以内的短视频；当前片段仍可下载。');
+      const record={version:1,id:uid(),name:String(name).split(/[\\/]/).pop().slice(0,140),blob,context:clone(context),text:String(text).slice(0,6000),createdAt:Date.now(),autoSend:false,deliveryMode:'manual',state:'local',frozen:false,sha256:await digest(blob),receipt:null,lastError:''};
+      await this.store.add(record);this.changed();return record;
+    }
+    async updateText(id,text){const r=await this.store.get(id);if(!r||r.frozen)return;r.text=String(text).slice(0,6000);await this.store.put(r);this.changed();}
+    async suspendPending(){
+      const rows=await this.store.list();
+      for(const r of rows)if(r.autoSend!==false||r.deliveryMode!=='manual'){
+        await this.store.put({...r,autoSend:false,deliveryMode:'manual'});
+      }
+      this.changed();return rows.length;
+    }
+    // Compatibility calls from an older UI can only hold a clip locally.
+    async process(id){await this.suspendPending();return this.store.get(id);}
+    resume(){return this.suspendPending();}
+  }
+  return {DB_NAME,MANUAL_ONLY,MAX_BYTES,MAX_COUNT,ClipStore,ClipQueue,digest,manualLabel};
+})();
+if(typeof module!=='undefined')module.exports=globalThis.GuitarDelivery;
+
+/* Local-only practice tools. Camera and sound start only after an explicit click. */
+globalThis.GuitarTools=(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  class Metronome {
+    constructor(getContext,onChange){
+      this.getContext=getContext;this.onChange=onChange;this.bpm=50;this.division=1;this.playing=false;this.pending=false;this.disabled=false;this.generation=0;this.audio=null;this.oscillators=new Set();this.visuals=new Set();
+      $('bpm-range').addEventListener('input',()=>this.setBpm(Number($('bpm-range').value)));
+      $('bpm-range').addEventListener('change',()=>this.commit(Number($('bpm-range').value)));
+      $('bpm-number').addEventListener('change',()=>this.commit(Number($('bpm-number').value)));
+      $('bpm-minus').onclick=()=>this.commit(Math.max(20,this.bpm-5));$('bpm-plus').onclick=()=>this.commit(Math.min(240,this.bpm+5));
+      $('use-stable-tempo').onclick=()=>this.commit(this.stable);
+      $('beat-division').onchange=()=>{this.division=Number($('beat-division').value);if(this.playing)this.restartSchedule();};
+      $('metronome-toggle').onclick=()=>this.playing||this.pending?this.stop():this.start();
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)this.stop('切到后台已停节拍器；练习计时仍按本页规则继续。');});
+      window.addEventListener('pagehide',()=>this.destroy());
+    }
+    async commit(bpm){
+      if(this.disabled)return;
+      if(!globalThis.GuitarCore.validBpm(bpm)){$('tempo-message').textContent='BPM 请填20～240的整数。';this.setBpm(this.getContext().bpm||50);return;}
+      this.setBpm(bpm);
+      try{await this.onChange(bpm);$('tempo-message').textContent='速度已应用到本课；不会自动提速。';}
+      catch(error){this.setBpm(this.getContext().bpm||50);$('tempo-message').textContent=error.message;}
+    }
+    setBpm(bpm){
+      if(!globalThis.GuitarCore.validBpm(bpm))return;
+      const changed=this.bpm!==bpm;this.bpm=bpm;$('bpm-number').value=String(bpm);$('bpm-range').value=String(bpm);$('tempo-summary').textContent=`${bpm} BPM`;
+      if(changed&&this.playing)this.restartSchedule();
+    }
+    setState({bpm,disabled,stable}){
+      this.setBpm(bpm);this.disabled=disabled;this.stable=stable;
+      for(const id of ['bpm-number','bpm-range','bpm-minus','bpm-plus','beat-division','metronome-toggle','use-stable-tempo'])$(id).disabled=disabled;
+      $('stable-tempo-row').hidden=!stable;if(stable)$('stable-tempo-copy').textContent=`上次自评稳定 ${stable} BPM`;
+      if(disabled)this.stop();
+    }
+    async start(){
+      if(this.disabled||this.pending||this.playing)return;
+      const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
+      if(!Audio){$('tempo-message').textContent='当前浏览器不支持声音节拍器，仍可按本页数拍练习。';return;}
+      this.pending=true;const generation=++this.generation;$('tempo-state').textContent='准备声音…';
+      try{
+        this.audio ||= new Audio();await this.audio.resume();if(this.audio.state!=='running')throw new Error('Audio suspended');
+        if(generation!==this.generation||this.disabled)return;
+        this.playing=true;this.pending=false;$('metronome-toggle').textContent='停止节拍器';$('metronome-toggle').setAttribute('aria-pressed','true');$('tempo-state').textContent='正在打拍';$('tempo-message').textContent='第1拍有重音；只调练习速度，不改变每拍的音符数量。';
+        this.nextTime=this.audio.currentTime+.06;this.index=0;this.schedule();this.interval=setInterval(()=>this.schedule(),25);
+      }catch(error){this.pending=false;this.stop();$('tempo-message').textContent='声音未能开启，请再次点击，或检查浏览器是否静音。';}
+    }
+    clearScheduled(){
+      this.oscillators.forEach(o=>{try{o.stop();}catch{}});this.oscillators.clear();this.visuals.forEach(clearTimeout);this.visuals.clear();
+    }
+    restartSchedule(){this.clearScheduled();this.nextTime=this.audio.currentTime+.06;this.index=0;this.schedule();}
+    schedule(){
+      if(!this.playing||this.audio.state!=='running')return;
+      if(this.nextTime<this.audio.currentTime)this.nextTime=this.audio.currentTime+.03;
+      while(this.nextTime<this.audio.currentTime+.12){
+        const step=this.index,when=this.nextTime,beat=Math.floor(step/this.division)%4,accent=step%(4*this.division)===0,sub=step%this.division!==0;
+        const oscillator=this.audio.createOscillator(),gain=this.audio.createGain();oscillator.type='sine';oscillator.frequency.value=accent?1000:sub?470:720;
+        gain.gain.setValueAtTime(.001,when);gain.gain.exponentialRampToValueAtTime(accent?.12:sub?.045:.08,when+.002);gain.gain.exponentialRampToValueAtTime(.001,when+.04);
+        oscillator.connect(gain);gain.connect(this.audio.destination);this.oscillators.add(oscillator);oscillator.onended=()=>{this.oscillators.delete(oscillator);oscillator.disconnect();gain.disconnect();};oscillator.start(when);oscillator.stop(when+.05);
+        const generation=this.generation,timer=setTimeout(()=>{this.visuals.delete(timer);if(this.playing&&generation===this.generation)[...$('beat-dots').children].forEach((dot,n)=>dot.classList.toggle('active',n===beat));},Math.max(0,(when-this.audio.currentTime)*1000));this.visuals.add(timer);
+        this.index=(this.index+1)%(4*this.division);this.nextTime+=60/this.bpm/this.division;
+      }
+    }
+    stop(message=''){
+      this.generation++;this.pending=false;this.playing=false;clearInterval(this.interval);this.clearScheduled();$('metronome-toggle').textContent='开启节拍器';$('metronome-toggle').setAttribute('aria-pressed','false');$('tempo-state').textContent='未开启';[...$('beat-dots').children].forEach(dot=>dot.classList.remove('active'));if(message)$('tempo-message').textContent=message;
+    }
+    destroy(){this.stop();this.audio?.close().catch(()=>{});this.audio=null;}
+  }
+  function contextText(context){return [`请帮我看这段电吉他练习，指出最值得改的1～3点。`,`长期目标：${context.goal||'电吉他歌曲翻弹'}`,context.outcome?`希望达到：${context.outcome}`:'',context.lessonTitle?`当次课：${context.lessonTitle}`:'',`练习：${context.task||'今天的小片段'}`,context.song?`曲目／段落：${context.song}${context.section?' / '+context.section:''}`:'使用本页原创基础短句，尚未选曲。',`录制开始时的练习速度：${context.bpm||50} BPM（网页设置，非实测）`,context.stableBpm?`自评能弹稳：${context.stableBpm} BPM`:'自评稳定 BPM：尚未填写；实际演奏速度没有自动测量。',context.coreGoal?`本次自查目标：${context.coreGoal}`:'',context.bottlenecks?.length?`本次卡点：${context.bottlenecks.join('、')}`:'',context.stuck?`卡住的位置：${context.stuck}`:'',context.next?`下次从这里接上：${context.next}`:'','请按视频里能看清的按弦、拨弦、换弦和消音动作给建议；有清楚声音时再判断节奏。看不清或听不清的地方请说明。'].filter(Boolean).join('\n');}
+  class VideoPanel {
+    constructor(getContext){
+      this.getContext=getContext;this.stream=null;this.recorder=null;this.blob=null;this.url=null;this.request=0;this.busy=false;this.recording=false;this.finishing=false;this.recordedMs=0;this.hasAudio=false;this.pendingAction=null;
+      ['video-open','video-open-top','video-open-mobile'].forEach(id=>$(id).onclick=()=>this.open());$('video-close').onclick=()=>this.requestClose();$('video-dialog').addEventListener('cancel',event=>{event.preventDefault();this.requestClose();});
+      $('camera-start').onclick=()=>this.camera();$('record-start').onclick=()=>this.start();$('record-stop').onclick=()=>this.stop();
+      $('video-file').onchange=()=>this.selectFile($('video-file').files[0]);$('video-capture').onchange=()=>this.selectFile($('video-capture').files[0]);$('clip-download').onclick=()=>this.download();$('clip-share').onclick=()=>this.share();$('clip-copy').onclick=()=>this.copy();$('clip-retake').onclick=()=>this.confirmDiscard('retake');
+      $('clip-stay').onclick=()=>{$('clip-discard').hidden=true;this.pendingAction=null;this.pendingFile=null;$('video-file').value='';};$('clip-discard-confirm').onclick=()=>this.discard();
+      for(const id of ['video-facing','video-audio'])$(id).onchange=()=>{if(!this.recording&&!this.blob){this.request++;this.stopCamera();this.status('设置已改变，请重新打开摄像头。');this.controls();}};
+      document.addEventListener('visibilitychange',()=>{if(document.hidden){if(this.recording)this.stop('切换页面已结束录制；回来后请预览并保存。');else if(this.stream){this.stopCamera();this.status('切换页面已关闭摄像头。');this.controls();}}});
+      this.clipSerial=0;this.clipId=null;this.durable=false;this.saving=false;this.cancelledClips=new Set();
+      this.queue=new globalThis.GuitarDelivery.ClipQueue(undefined,undefined,()=>this.renderQueue());
+      $('clip-refresh').onclick=()=>this.renderQueue();
+      $('clip-context').addEventListener('input',()=>{clearTimeout(this.editTimer);this.editTimer=setTimeout(()=>{if(this.clipId)this.queue.updateText(this.clipId,$('clip-context').value).catch(error=>{$('clip-message').textContent=error.message;});},250);});
+      this.queue.suspendPending().then(()=>this.renderQueue()).catch(error=>{$('clip-storage-status').textContent=error.message;});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.renderQueue();});
+      window.addEventListener('pagehide',()=>this.destroy());window.addEventListener('beforeunload',event=>{if((this.blob&&!this.durable)||this.recording||this.saving){event.preventDefault();event.returnValue='';}});
+      this.controls();
+    }
+    status(text){$('video-status').textContent=text;}
+    open(){if(!$('video-dialog').open)$('video-dialog').showModal();$('clip-discard').hidden=true;this.pendingAction=null;if(!this.blob&&!this.stream)$('video-placeholder').hidden=false;if(!navigator.mediaDevices?.getUserMedia)$('video-error').textContent='当前浏览器或地址不能调用摄像头。请使用 HTTPS 网页，或选择用手机拍好的视频。';}
+    controls(){
+      document.querySelector('.video-status-row').classList.toggle('is-recording',this.recording);
+      $('camera-start').disabled=this.busy||this.recording||this.finishing||!!this.blob||!navigator.mediaDevices?.getUserMedia;
+      $('record-start').disabled=!this.stream||this.recording||this.finishing||this.busy||typeof MediaRecorder==='undefined';$('record-stop').disabled=!this.recording;
+      for(const id of ['video-facing','video-limit','video-audio','video-file','video-capture','video-self-bpm','video-problem'])$(id).disabled=this.recording||this.finishing||this.busy||this.saving;
+      $('video-duration').textContent=`${String(Math.floor(this.recordedMs/60000)).padStart(2,'0')}:${String(Math.floor(this.recordedMs/1000)%60).padStart(2,'0')}`;
+    }
+    stopCamera(){if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null;}if($('video-preview').srcObject)$('video-preview').srcObject=null;}
+    async camera(){
+      if(this.busy||this.recording||this.finishing||this.blob)return;this.open();$('video-error').textContent='';
+      if(!navigator.mediaDevices?.getUserMedia)return;
+      if(typeof MediaRecorder==='undefined'){$('video-error').textContent='这个浏览器不能在网页里录制，请用下方选择或拍摄视频。';return;}
+      this.stopCamera();this.busy=true;const request=++this.request;this.status('等待浏览器的摄像头／麦克风授权…');this.controls();
+      try{
+        const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:$('video-facing').value},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}},audio:$('video-audio').checked?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:false});
+        if(request!==this.request||!$('video-dialog').open){stream.getTracks().forEach(t=>t.stop());return;}
+        this.stream=stream;this.hasAudio=stream.getAudioTracks().length>0;this.recordedMs=0;const video=$('video-preview');video.onerror=null;video.removeAttribute('src');video.controls=false;video.muted=true;video.srcObject=stream;$('video-placeholder').hidden=true;await video.play().catch(()=>{});
+        if(request!==this.request||!$('video-dialog').open){stream.getTracks().forEach(t=>t.stop());return;}
+        stream.getTracks().forEach(track=>track.addEventListener('ended',()=>{if(this.recording)this.stop('设备已断开，已结束这一段。');else if(this.stream){this.stopCamera();this.status('设备已断开，请重新打开。');this.controls();}},{once:true}));
+        this.status(this.hasAudio?'摄像头和声音已就绪':'摄像头已就绪 · 本段没有麦克风声音');
+      }catch(error){const messages={NotAllowedError:'没有获得摄像头或麦克风权限。请在浏览器里允许，或改用下方选择／拍摄视频；也可取消“同时录声音”后重试。',NotFoundError:'没有找到可用摄像头或麦克风，请连接设备，或选择手机拍摄的视频。',NotReadableError:'设备可能被其他程序占用，请关闭占用设备的程序后再点打开。',OverconstrainedError:'当前设备不支持所选镜头设置，可以改用默认镜头或选择已拍摄的视频。'};$('video-error').textContent=messages[error.name]||'摄像头未能打开，请选择已拍摄的视频。';this.status('摄像头未开启');}
+      finally{if(request===this.request){this.busy=false;this.controls();}}
+    }
+    start(){
+      if(!this.stream||this.recording||this.finishing||this.busy)return;$('video-error').textContent='';try{this.contextSnapshot=this.clipContext();}catch(error){$('video-error').textContent=error.message;return;}this.chunks=[];this.bytes=0;this.recordedMs=0;this.started=performance.now();this.stopMessage='';
+      try{
+        const choices=['video/webm;codecs=vp8,opus','video/webm','video/mp4'];const mime=choices.find(t=>MediaRecorder.isTypeSupported?.(t));
+        try{this.recorder=new MediaRecorder(this.stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:1500000,audioBitsPerSecond:96000});}catch{this.recorder=new MediaRecorder(this.stream);}
+        this.recorder.ondataavailable=event=>{if(event.data?.size){this.chunks.push(event.data);this.bytes+=event.data.size;}if(this.recording&&(this.bytes>22*1024*1024||performance.now()-this.started>=this.limitMs))this.stop('已达到本段长度或大小上限。');};
+        this.recorder.onerror=()=>{this.stopMessage='录制发生错误，请检查预览；也可用手机相机重拍。';this.stop();};
+        this.recorder.onstop=()=>this.finish();this.recorder.start(500);this.recording=true;this.limitMs=Number($('video-limit').value)*1000;this.status('正在录制 · 拍清两只手和琴声');
+        this.interval=setInterval(()=>{if(!this.recording)return;this.recordedMs=performance.now()-this.started;this.controls();},200);
+        this.autoStop=setTimeout(()=>this.stop('已录满本段时长，摄像头已关闭。'),this.limitMs);this.controls();
+      }catch(error){this.recording=false;this.stopCamera();$('video-error').textContent='浏览器无法开始录制，请用下方选择／拍摄视频。';this.status('录制未开始');this.controls();}
+    }
+    stop(message=''){
+      if(!this.recording)return;this.recordedMs=Math.max(0,performance.now()-this.started);this.recording=false;this.finishing=true;this.stopMessage=message||this.stopMessage;clearInterval(this.interval);clearTimeout(this.autoStop);this.status('正在整理视频…');this.controls();
+      if(this.recorder?.state!=='inactive')this.recorder.stop();
+    }
+    finish(){
+      const type=this.chunks.find(b=>b.type)?.type||this.recorder?.mimeType||'video/webm';const blob=new Blob(this.chunks,{type});this.chunks=[];this.stopCamera();this.recorder=null;this.finishing=false;
+      if(!blob.size){$('video-error').textContent='这一段没有生成有效视频，请重新拍摄。';this.status('视频为空');this.controls();return;}
+      this.accept(blob,null,this.contextSnapshot);this.status(this.stopMessage||'已录好，摄像头已关闭');if(this.afterStopClose){this.afterStopClose=false;this.confirmDiscard('close');}
+    }
+    clipContext(){const c=this.getContext(),raw=$('video-self-bpm').value;if(raw!==''&&(!Number.isInteger(Number(raw))||Number(raw)<20||Number(raw)>240))throw new Error('自评 BPM 请填20～240的整数，或留空。');return {...c,stableBpm:raw===''?c.stableBpm:Number(raw),stuck:$('video-problem').value||c.stuck,actualBpm:null};}
+    accept(blob,name,context=this.getContext(),savedRecord=null){
+      this.clearClip();this.blob=blob;this.url=URL.createObjectURL(blob);this.name=name||`练琴-${new Date().toISOString().replace(/[:.]/g,'-')}-${context.bpm||50}BPM.${blob.type.includes('mp4')?'mp4':'webm'}`;
+      const video=$('video-preview');video.srcObject=null;video.src=this.url;video.muted=false;video.controls=true;video.load();video.onerror=()=>{$('video-error').textContent='当前浏览器无法播放这个格式；可以先下载，或选择 MP4 / WebM 视频。';};$('video-placeholder').hidden=true;$('clip-result').hidden=false;
+      $('clip-context').value=name?'这是我选择的已有视频。下面是本页当前练习参考，请按实际拍摄情况修改：\n'+contextText(context).replace('录制开始时的练习速度','本页当前速度设置'):contextText(context);$('clip-info').textContent=`${(blob.size/1024/1024).toFixed(2)} MB · ${blob.type||'视频文件'}${this.recordedMs?' · 本次录制约 '+Math.round(this.recordedMs/1000)+' 秒':''}${this.hasAudio?'':' · 请确认预览里是否有声音'}`;$('clip-message').textContent='请先预览两只手和琴声，再下载视频并手动附到 Cindy。';
+      let share=false;try{share=!!navigator.canShare?.({files:[new File([blob],this.name,{type:blob.type})]});}catch{}$('clip-share').hidden=!share;
+      this.activeContext={...context,source:name?'selected-file':'web-recording',actualBpm:null};
+      if(savedRecord){this.clipId=savedRecord.id;this.durable=true;$('clip-context').value=savedRecord.text;$('clip-context').readOnly=!!savedRecord.frozen;$('clip-message').textContent=globalThis.GuitarDelivery.manualLabel(savedRecord)+'。预览后下载，再手动附到 Cindy。';this.renderQueue();}else this.persistCurrent();this.controls();
+    }
+    async persistCurrent(){
+      if(!this.blob||this.saving)return this.savePromise;
+      const serial=this.clipSerial,blob=this.blob,name=this.name,context=this.activeContext,text=$('clip-context').value;
+      this.saving=true;this.controls();$('clip-message').textContent='正在保存到此设备，完成前请勿刷新…';
+      this.savePromise=(async()=>{try{
+        const record=await this.queue.add(blob,name,context,text,false);
+        if(this.cancelledClips.has(serial)){this.cancelledClips.delete(serial);await this.queue.store.remove(record.id);return;}
+        if(serial===this.clipSerial){this.clipId=record.id;this.durable=true;$('clip-message').textContent='手动发送，未上传。已保存在此设备；请下载后附到 Cindy。';if($('clip-context').value!==text)await this.queue.updateText(record.id,$('clip-context').value);}
+      }catch(error){if(serial===this.clipSerial){$('clip-message').textContent=error.message+' 请先下载保留，再手动附到 Cindy。';$('video-error').textContent='片段还没有可靠保存，请不要直接刷新。';}}
+      finally{if(serial===this.clipSerial){this.saving=false;this.controls();}this.renderQueue();}})();return this.savePromise;
+    }
+    async renderQueue(){
+      const generation=this.queueRender=(this.queueRender||0)+1;
+      try{const rows=await this.queue.store.list();if(generation!==this.queueRender)return;
+        $('clip-storage-status').textContent=rows.length?`此浏览器保留 ${rows.length} / 5 段 · ${(rows.reduce((n,r)=>n+r.blob.size,0)/1024/1024).toFixed(1)} MB · 换设备不会同步`:'还没有保存的视频；录好后会先保存在此设备。';
+        const list=$('clip-queue-list');list.replaceChildren();
+        rows.forEach(record=>{
+          const row=document.createElement('article');row.className='clip-queue-item';const title=document.createElement('strong');title.textContent=record.context.task||'练琴片段';
+          const state=document.createElement('p');state.className='clip-queue-state';state.textContent=globalThis.GuitarDelivery.manualLabel(record);
+          const info=document.createElement('p');info.className='small muted';info.textContent=`${new Date(record.createdAt).toLocaleString('zh-CN')} · ${(record.blob.size/1024/1024).toFixed(2)} MB`;
+          const error=document.createElement('p');error.className='hint';error.textContent=record.state&&record.state!=='local'?'已保留旧版发送记录，未重新核验；本版不会自动发送。':'';
+          const actions=document.createElement('div');actions.className='clip-queue-actions';
+          const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='outline';b.textContent=text;b.onclick=action;actions.append(b);return b;};
+          button('预览 / 下载',()=>this.openStored(record.id));
+          button('移除此设备副本',()=>{if(row.querySelector('.clip-delete-confirm'))return;const confirm=document.createElement('div');confirm.className='clip-delete-confirm notice';const label=document.createElement('p');label.textContent='只删除此浏览器副本；重要视频请先下载。此操作不会撤回你已手动发出的附件。';const yes=document.createElement('button');yes.type='button';yes.className='outline';yes.textContent='确认移除';yes.onclick=async()=>{await this.queue.store.remove(record.id);if(this.clipId===record.id){this.clearClip();$('video-preview').removeAttribute('src');$('video-preview').load();$('video-placeholder').hidden=false;}this.renderQueue();};const no=document.createElement('button');no.type='button';no.className='text-button';no.textContent='保留';no.onclick=()=>confirm.remove();confirm.append(label,yes,no);row.append(confirm);});
+          row.append(title,state,info,error,actions);list.append(row);
+          if(this.clipId===record.id)$('clip-context').readOnly=!!record.frozen;
+        });
+      }catch(error){$('clip-storage-status').textContent=error.message;}
+    }
+    async openStored(id){
+      if(this.recording||this.finishing||this.saving){$('video-error').textContent='请先结束录制或等待保存完成，再打开旧片段。';return;}
+      if(this.blob&&!this.durable){$('video-error').textContent='当前片段尚未保存，请先下载再切换。';return;}
+      try{const r=await this.queue.store.get(id);if(!r)return;this.request++;this.busy=false;this.stopCamera();this.recordedMs=0;this.hasAudio=true;this.open();this.accept(r.blob,r.name,r.context,r);this.status('正在预览此设备保存的视频');}catch(error){$('video-error').textContent=error.message;}
+    }
+    clearClip(){this.clipSerial++;this.clipId=null;this.durable=false;this.saving=false;if(this.url)URL.revokeObjectURL(this.url);this.url=null;this.blob=null;$('clip-result').hidden=true;$('clip-discard').hidden=true;$('video-file').value='';$('video-capture').value='';$('clip-context').readOnly=false;}
+    selectFile(file){if(!file)return;if(file.size>24*1024*1024){$('video-error').textContent='请选择24 MB以内的短片，20～30秒更方便发来纠错；可先在手机相册裁短。';return;}if(!file.type.startsWith('video/')&&!/\.(mp4|webm|mov|m4v)$/i.test(file.name)){$('video-error').textContent='请选择 MP4、WebM 或手机拍摄的视频文件。';return;}if(this.blob){this.pendingFile=file;this.confirmDiscard('file');return;}let context;try{context=this.clipContext();}catch(error){$('video-error').textContent=error.message;return;}this.request++;this.busy=false;this.stopCamera();this.recordedMs=0;this.hasAudio=true;this.accept(file,file.name,context);this.status('视频已载入，正在保存到此设备');}
+    confirmDiscard(action){this.pendingAction=action;$('clip-discard').hidden=false;$('clip-discard').querySelector('p').textContent=this.durable?'此片段已保存在本设备的视频列表。关闭或重录会保留旧片段；你手动发出的附件不会因此撤回。':'当前片段尚未可靠保存，请先下载，或明确放弃本页片段。';$('clip-discard-confirm').textContent=action==='close'?(this.durable?'保留视频并关闭':'放弃本页视频并关闭'):action==='retake'?(this.durable?'保留旧片段并重录':'放弃这一段并重录'):'载入新文件';}
+    discard(){const action=this.pendingAction,file=this.pendingFile;if(!this.durable)this.cancelledClips.add(this.clipSerial);this.pendingAction=null;this.pendingFile=null;this.clearClip();this.stopCamera();const video=$('video-preview');video.removeAttribute('src');video.load();$('video-placeholder').hidden=false;this.status('摄像头未开启');this.recordedMs=0;this.controls();if(action==='close')$('video-dialog').close();else if(action==='retake')this.camera();else if(action==='file'&&file)this.selectFile(file);}
+    requestClose(){if(this.recording||this.finishing){this.afterStopClose=true;if(this.recording)this.stop();return;}this.request++;this.busy=false;this.stopCamera();this.controls();if(this.blob)this.confirmDiscard('close');else{$('video-dialog').close();this.status('摄像头已关闭');}}
+    download(){if(!this.blob)return;const link=document.createElement('a');link.href=this.url;link.download=this.name;document.body.append(link);link.click();link.remove();$('clip-message').textContent='已发起下载，请确认浏览器已保存文件，再回到 Cindy 用附件或拖入发送。';}
+    async share(){if(!this.blob||!navigator.share)return;try{await navigator.share({files:[new File([this.blob],this.name,{type:this.blob.type})],title:'练琴视频',text:$('clip-context').value});$('clip-message').textContent='已交给系统分享；本页未上传。请到 Cindy 会话确认是否收到附件。';}catch(error){$('clip-message').textContent=error.name==='AbortError'?'已取消分享，视频仍在本页，可继续下载。':'系统分享不可用，请下载后作为附件发送到 Cindy。';}}
+    async copy(){try{await navigator.clipboard.writeText($('clip-context').value);$('clip-message').textContent='纠错说明已复制，可和视频一起发到 Cindy。';}catch{$('clip-context').focus();$('clip-context').select();$('clip-message').textContent='请复制已选中的文字，和视频一起发到 Cindy。';}}
+    destroy(){this.request++;clearInterval(this.interval);clearTimeout(this.editTimer);clearTimeout(this.autoStop);if(this.recorder?.state==='recording'){this.recorder.onstop=null;try{this.recorder.stop();}catch{}}this.recording=false;this.stopCamera();if(this.url)URL.revokeObjectURL(this.url);this.queue.store.close().catch(()=>{});}
+  }
+  return {Metronome,VideoPanel,contextText};
+})();
+
+(() => {
+  'use strict';
+  const C = globalThis.GuitarCore;
+  const $ = id => document.getElementById(id);
+  const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  let state = C.initial(), storageOkay = true, viewDate = C.localDate(), observedToday = viewDate;
+  let editMode = null, editDraft = null, pendingImport = null, dayChanging = false;
+  let queue = Promise.resolve();
+
+  function storageWarning(message) { $('storage-warning').textContent = message; $('storage-warning').hidden = false; }
+  function announce(message) { $('live-message').textContent = ''; requestAnimationFrame(() => { $('live-message').textContent = message; }); }
+  function readStored() {
+    const raw = localStorage.getItem(C.KEY);
+    return raw === null ? null : C.validate(JSON.parse(raw));
+  }
+  try { state = readStored() || state; }
+  catch (error) { storageOkay = false; storageWarning('浏览器记录无法读取或本地存储不可用，原存储未覆盖。当前操作仅保留在本页内存中，关闭或刷新可能丢失；请用“备份”导出 JSON。'); }
+  if (state.current) viewDate = state.current.date;
+
+  function persist(next) {
+    if (!storageOkay) return;
+    try { localStorage.setItem(C.KEY,JSON.stringify(next)); }
+    catch (error) { storageOkay = false; storageWarning('本地存储写入失败（可能已满或被禁用）。本页仍可练习，但新记录仅保留在内存中；关闭或刷新前请导出 JSON 备份。'); }
+  }
+  function transact(change, shouldRender = true) {
+    const run = () => {
+      const commit = () => {
+        let base = state;
+        if (storageOkay) {
+          try { base = readStored() || state; }
+          catch (error) { storageOkay = false; storageWarning('本地记录发生读取错误。本次内容暂存在内存中，请导出备份后再刷新。'); }
+        }
+        const next = C.clone(base);
+        const result = change(next);
+        next.revision = (base.revision || 0) + 1;
+        persist(next);
+        state = next;
+        if (shouldRender) render();
+        return result;
+      };
+      return navigator.locks?.request ? navigator.locks.request(C.KEY,commit) : commit();
+    };
+    const pending = queue.then(run);
+    queue = pending.catch(() => {});
+    return pending;
+  }
+  function handle(fn) { return event => {
+    const report = error => { announce(error.message); if ($('edit-dialog').open) $('edit-error').textContent = error.message; else if ($('checkin-dialog').open) $('checkin-error').textContent = error.message; else storageWarning(error.message); };
+    try { Promise.resolve(fn(event)).catch(report); } catch(error) { report(error); }
+  }; }
+  function planNow() { return state.current?.plan || state.plans[viewDate]; }
+  function recordingContext(){const p=planNow(),item=p?.items.find(i=>i.id==='phrase')||p?.items.find(i=>!i.rest),c=state.current;return {goal:p?.goal?.text||state.profile.longGoal,outcome:p?.goal?.outcome||state.profile.goalOutcome,lesson:p?.lesson,lessonTitle:C.LESSONS?.[p?.lesson]?.title||$('lesson-title').textContent,planDate:p?.date||viewDate,task:item?.title,bpm:C.planBpm(p),actualBpm:null,stableBpm:c?.stableBpm??null,tempoEvents:c?.tempoEvents||[],elapsedMs:c?C.elapsed(c):0,song:p?.song,section:p?.section,coreGoal:item?.goal,bottlenecks:(c?.bottlenecks||p?.bottlenecks||state.profile.bottlenecks||[]).map(code=>C.BOTTLENECKS[code]||code),stuck:c?.stuck||'',next:c?.next||'',items:p?.items.map(i=>({title:i.title,goal:i.goal,minutes:i.minutes}))||[]};}
+  const metronome=new globalThis.GuitarTools.Metronome(recordingContext,bpm=>transact(s=>{if(!s.current&&viewDate!==C.localDate())throw new Error('请回到今天调整练习速度。');C.setTempo(s,viewDate,bpm);}));
+  const videoPanel=new globalThis.GuitarTools.VideoPanel(recordingContext);
+  if(matchMedia('(max-width:700px)').matches)$('tempo-panel').open=false;
+  function dateLabel(date) { return new Date(`${date}T12:00:00`).toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}); }
+  function currentRequired(s) { if (!s.current) throw new Error('本次练习已经保存，或已在另一个标签页结束。'); return s.current; }
+  function editable(s) { if (s.current) throw new Error('本次练习正在进行，先结束打卡后再编辑或切换计划。'); if (viewDate !== C.localDate()) throw new Error('过去的计划用于回看；请回到今天练习。'); }
+  function openDialog(id) { if (!$(id).open) $(id).showModal(); }
+  function closeDialog(id) { $(id).close(); }
+
+  function render() {
+    if (state.current) viewDate = state.current.date;
+    const p = planNow(), current = state.current;
+    const today = C.localDate();
+    $('long-goal').textContent = state.profile.longGoal || '还没有填写长期目标，可以从喜欢的一首歌开始。';
+    renderRoute();
+    const goalPending = !!current && (current.plan.goal?.revision || 1) !== (state.profile.goalRevision || 1);
+    $('goal-change-notice').hidden = !goalPending;
+    if(goalPending) $('goal-change-notice').textContent = `新长期目标和路线已保存。本次仍围绕「${current.plan.goal?.text||'开始时的目标'}」练习，计时与原计划保留；结束打卡后切换到新目标安排。`;
+    $('plan-date').value = viewDate;
+    $('plan-date').max = today;
+    $('plan-date').disabled = !!current;
+    $('plan-heading').textContent = viewDate === today ? '今天练什么' : `${dateLabel(viewDate)}的计划`;
+    $('crossday').hidden = !current || current.date === today;
+    if (current && current.date !== today) $('crossday').textContent = `这次练习从 ${current.date} 开始，跨天后仍记在开始日。请先完成本次打卡，再回到今天；暂停时间不计入。`;
+    $('no-plan').hidden = !!p;
+    $('plan-content').hidden = !p;
+    if (p) {
+      const course = C.LESSONS[p.lesson], progress = C.progress(state,p.lesson);
+      const routeIndex = C.ROUTES[p.goal?.focus||C.goalRoute(state.profile).focus].lessons.indexOf(p.lesson);
+      $('lesson-badge').textContent = `${course.phase} / ${routeIndex<0?'原计划':`路线第 ${String(routeIndex+1).padStart(2,'0')} 课`}`;
+      $('lesson-title').textContent = course.title;
+      $('today-goal').textContent = p.summary;
+      $('plan-purpose').textContent = `为长期目标打下这一步：${C.purposeFor('phrase',p.goal?.focus||C.goalRoute(state.profile).focus,p.lesson)}`;
+      $('progress-copy').textContent = progress.ready ? `核心目标已自评达标 ${progress.coreSuccesses} 次，可以自己选择下一课：${C.LESSONS[progress.next].title}。` : `本课已练 ${progress.practices} 次 · 核心目标自评达标 ${progress.coreSuccesses} 次 · 按自己的节奏继续`;
+      $('song-copy').textContent = p.song ? `${p.song}${p.section ? ` / ${p.section}` : ' / 段落未填'}` : '尚未选曲，今天先练下方原创短句';
+      $('song-edit').textContent = p.song ? '修改' : '填写';
+      const rest = p.items.filter(i=>i.rest).reduce((n,i)=>n+i.minutes,0);
+      $('plan-total').textContent = `合计 ${C.totalMinutes(p)} 分钟${rest ? ` · 含 ${rest} 分钟休息` : ''}`;
+      $('budget-copy').textContent = `计划 ${C.totalMinutes(p)} 分钟`;
+      const locked = !!current || viewDate !== today;
+      $('advance-lesson').hidden=!progress.ready||locked;if(progress.ready)$('advance-lesson').textContent=`按自评尝试下一课：${C.LESSONS[progress.next].title}`;
+      $('adaptation-copy').hidden=!p.adaptation;if(p.adaptation)$('adaptation-copy').textContent=`根据 ${p.adaptation.date} 你反馈的${p.adaptation.codes.map(c=>`“${C.BOTTLENECKS[c]}”`).join('、')}，本次先拆小动作再练核心段落；总时长保持 ${p.budget} 分钟，BPM 由你自己调整。`;
+      metronome.setState({bpm:C.planBpm(p),disabled:!p||(!current&&viewDate!==today)||current?.status==='review',stable:C.lastStable(state,p.lesson)});
+      document.querySelectorAll('[data-budget]').forEach(b => { b.setAttribute('aria-pressed',String(Number(b.dataset.budget) === p.budget)); b.disabled = locked; });
+      ['plan-edit','lesson-open','song-edit'].forEach(id => $(id).disabled = locked);
+      $('budget-lock').hidden = !current;
+      renderTasks(p);
+      const last = [...state.records].sort((a,b)=>b.endedAt-a.endedAt).find(r=>(r.next || r.stuck) && (!r.plan.goal || r.plan.goal.revision === (p.goal?.revision||1)));
+      $('resume-note').hidden = !last;
+      if (last) $('resume-copy').textContent = `${last.date}${last.plan.song ? ` · ${last.plan.song}` : ''}${last.stuck ? `\n卡点：${last.stuck}` : ''}${last.next ? `\n下次：${last.next}` : ''}`;
+    } else {$('budget-copy').textContent = '回到今天即可练习';metronome.setState({bpm:50,disabled:true,stable:null});}
+    renderHistory();
+    tick();
+    if (current?.status === 'review') openReview();
+    else if ($('checkin-dialog').open) closeDialog('checkin-dialog');
+  }
+
+  function renderRoute() {
+    const route = C.goalRoute(state.profile), steps = C.roadmap(state.profile), index = steps.findIndex(s=>s.status==='current');
+    $('route-title').textContent = `${route.label} · 走向喜欢的歌`;
+    $('route-stage').textContent = `当前在第 ${index+1} 阶段`;
+    $('route-copy').textContent = `${route.detail} ${route.source}；修改目标后会重新安排今天和后续的练习。`;
+    $('goal-roadmap').replaceChildren();
+    steps.forEach((step,n)=>{const li=node('li',`route-step ${step.status}`);if(step.status==='current')li.setAttribute('aria-current','step');li.append(node('span','route-number',String(n+1).padStart(2,'0')),node('strong','',step.title),node('small','',step.status==='current'?'现在的重点':step.status==='prior'?'前序阶段，可回头巩固':'之后逐步练到'));$('goal-roadmap').append(li);});
+    $('route-criterion').textContent = `这一阶段先做到：${steps[index].criterion} 路线位置只表示当前安排，技巧是否达成仍由你自评。`;
+    $('goal-outcome-copy').textContent=`长期验收：${state.profile.goalOutcome||C.DEFAULT_OUTCOME}${state.profile.targetBpm?` 目标速度 ${state.profile.targetBpm} BPM，练习速度可先降低。`:''}`;
+  }
+
+  function renderTasks(plan) {
+    const openIds = new Set([...$('task-list').querySelectorAll('details[open]')].map(n=>n.dataset.item));
+    const openResources = new Set([...$('task-list').querySelectorAll('.resource-guide[open]')].map(n=>n.dataset.resource));
+    const firstRender = !$('task-list').children.length;
+    $('task-list').replaceChildren();
+    plan.items.forEach((item,index) => {
+      const card = node('details',`task-card${item.rest ? ' is-rest' : ''}`);
+      card.dataset.item = item.id;
+      card.open = openIds.has(item.id) || (firstRender && item.id === 'phrase');
+      const summary = node('summary');
+      summary.append(node('span','task-no',String(index+1).padStart(2,'0')));
+      const heading = node('span','task-heading',item.title);
+      if (item.rest) heading.append(node('small','', '计划内休息 · 继续计时'));
+      summary.append(heading,node('span','task-minutes',`${item.minutes} 分钟`),node('span','chevron','›'));
+      const body = node('div','task-body');
+      body.append(node('p','task-purpose',`为什么练：${item.purpose || C.purposeFor(item.id,plan.goal?.focus||'balanced',plan.lesson)}`));
+      body.append(node('p','',item.instruction));
+      if (item.tab) body.append(node('pre','tab',item.tab));
+      const target = node('div','task-target');
+      target.append(node('b','',item.rest ? '休息目标' : '自查目标'),node('p','',item.goal));
+      body.append(target);
+      const guide=C.fretGirlGuide(plan,item);
+      if(guide) body.append(renderResource(guide,item,firstRender&&plan.budget>=15&&item.id==='phrase'||openResources.has(item.id),plan.budget));
+      card.append(summary,body); $('task-list').append(card);
+    });
+  }
+
+  function renderResource(guide,item,open,budget) {
+    const box=node('details','resource-guide');box.dataset.resource=item.id;box.dataset.resourceKind=guide.key;box.open=open;
+    const summary=node('summary');summary.append(node('span','resource-name','FretGirl'),node('span','resource-title',guide.title),node('span','resource-optional','可选 ›'));
+    const content=node('div','resource-content');
+    content.append(node('p','resource-launch-note','入口打开原站首页，再按下面步骤设置；不会自动带入任务或同步记录。'));
+    const steps=node('ol');guide.steps.forEach(text=>steps.append(node('li','',text)));content.append(steps);
+    const back=node('div','resource-return');back.append(node('strong','','回到实琴后，自查这一点'),node('p','',guide.comeback));content.append(back);
+    content.append(node('p','resource-extra',guide.extra));
+    const link=node('a','fretgirl-open','打开 FretGirl（新标签页） ↗');link.href=C.FRETGIRL_URL;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',`打开 FretGirl（新标签页）：${guide.title}`);content.append(link);
+    content.append(node('p','resource-timing',budget<=5?'短练可跳过。工具查看时间包含在本次计时中，不额外加时；继续按本页完成打卡。':'本页开始后，切到原站仍继续计时；需要休息请回本页暂停，练完回来打卡。'));
+    content.append(node('p','resource-access',guide.access));box.append(summary,content);return box;
+  }
+
+  function tick() {
+    const c = state.current, p = planNow(), ms = C.elapsed(c), secs = Math.floor(ms/1000);
+    const total = p ? C.totalMinutes(p)*60000 : 0;
+    $('timer-readout').textContent = `${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
+    $('elapsed-copy').textContent = `实际 ${C.formatDuration(ms)}`;
+    $('timer-progress').style.width = `${total ? Math.min(100,ms/total*100) : 0}%`;
+    $('timer-start').disabled = !p || (!c && viewDate !== C.localDate());
+    $('timer-finish').hidden = !c;
+    $('timer-start').textContent = !c ? '开始练习 ▶' : c.status === 'running' ? '暂停计时 Ⅱ' : c.status === 'review' ? '继续填写打卡' : '继续练习 ▶';
+    $('timer-finish').disabled = c?.status === 'review';
+    $('timer-state').textContent = !c ? '准备好就开始' : c.status === 'running' ? '正在练习' : c.status === 'review' ? '已暂停 · 待打卡' : '暂停中 · 不计时';
+    $('timer-caption').textContent = !c ? '今天，先从第一个音开始。' : c.status !== 'running' ? '休息一下，随时接着来。' : ms >= total ? '计划时间已到，可以结束并自评打卡。' : '跟着自己的节奏，一拍一拍来。';
+    $('current-task').hidden = !c;
+    let activeId = null;
+    if (c) {
+      let boundary = 0;
+      const item = c.plan.items.find(i => { boundary += i.minutes*60000; return ms < boundary; });
+      if (item) { activeId = item.id; $('current-task-title').textContent = item.title; $('current-task-detail').textContent = item.goal; }
+      else { $('current-task-title').textContent = '今天的小练习已经走过一轮'; $('current-task-detail').textContent = '可以继续慢练，也可以结束打卡；技巧目标由你自己判断。'; }
+    }
+    $('task-list').querySelectorAll('.task-card').forEach(n => n.classList.toggle('is-current',n.dataset.item === activeId));
+    const today = C.localDate();
+    if (today !== observedToday && !dayChanging) {
+      observedToday = today;
+      if (c) { $('crossday').hidden = c.date === today; if (c.date !== today) $('crossday').textContent = `这次练习从 ${c.date} 开始，跨天后仍记在开始日。请先完成本次打卡，再回到今天。`; }
+      else { dayChanging = true; viewDate = today; transact(s => { if (!s.plans[today]) s.plans[today] = C.dailyPlan(s,today); }).finally(()=>{dayChanging=false;}); }
+    }
+  }
+
+  function renderHistory() {
+    const records = [...state.records].sort((a,b)=>b.endedAt-a.endedAt);
+    const openIds = new Set([...$('history-list').querySelectorAll('details[open]')].map(n=>n.dataset.record));
+    $('stats').replaceChildren();
+    [['练过的日子',`${new Set(records.map(r=>r.date)).size} 天`],['练习次数',`${records.length} 次`],['累计真实用时',C.formatDuration(records.reduce((sum,r)=>sum+r.actualMs,0))]].forEach(([label,value])=>{const stat=node('div','stat');stat.append(node('span','',label),node('strong','',value));$('stats').append(stat);});
+    $('history-list').replaceChildren();
+    if (!records.length) { const empty = node('div','empty-state');empty.append(node('div','empty-symbol','♩'),node('strong','','你的第一段练习，等你来留下'),node('p','','今天练 5 分钟，也是一条真实的记录。'));$('history-list').append(empty);return; }
+    for (const r of records) {
+      const card = node('details','history-record'); card.dataset.record = r.id; card.open = openIds.has(r.id);
+      const summary = node('summary'), left = node('div'), right = node('div');
+      left.append(node('strong','',`${r.date} · ${C.LESSONS[r.plan.lesson].title}`),node('small','',`${r.plan.song || '原创基础练习'}${r.plan.section ? ` / ${r.plan.section}` : ''}`));
+      right.append(node('strong','',C.formatDuration(r.actualMs)),node('small','',C.coreReached(r) ? '核心技巧：自评达标 ›' : '已打卡 · 核心技巧再练 ›'));
+      summary.append(left,right);
+      const body = node('div','history-body');
+      body.append(node('p','history-goal',r.plan.goal?`当时的长期目标：${r.plan.goal.text} · ${C.ROUTES[r.plan.goal.focus].label}`:'早期记录：当时未保存长期目标快照，原练习内容与用时保留。'));
+      body.append(node('p','',`计划 ${r.plannedMinutes} 分钟 · 实际 ${C.formatDuration(r.actualMs)}（暂停不计，含计时中的计划内休息）`));
+      body.append(node('p','',`本页设置 BPM：${r.practiceBpm?(r.tempoEvents||[{bpm:r.practiceBpm}]).map(e=>e.bpm).join(' → '):'旧记录未单独保存'}${r.stableBpm?` · 自评稳定 ${r.stableBpm} BPM`:''}`));
+      if(r.bottlenecks?.length)body.append(node('p','',`本次卡点：${r.bottlenecks.map(c=>C.BOTTLENECKS[c]).join('、')}`));
+      const list = node('ul');
+      r.plan.items.forEach(i=>{const result=i.rest ? '休息' : r.assessments[i.id] === 'met' ? '自己评：达到了' : r.assessments[i.id] === 'working' ? '自己评：再练练' : '未自评';const li=node('li','',`${i.title} · 计划 ${i.minutes} 分钟 · ${result}`);li.append(node('p','muted',`目标：${i.goal}`));list.append(li);});
+      body.append(list);
+      if (r.stuck) body.append(node('p','',`卡点：${r.stuck}`));
+      if (r.next) body.append(node('p','',`下次从这里开始：${r.next}`));
+      if (r.note) body.append(node('p','',`给自己一句话：${r.note}`));
+      body.append(node('p','muted',`开始 ${new Date(r.startedAt).toLocaleString('zh-CN')} · 结束 ${new Date(r.endedAt).toLocaleString('zh-CN')} · 开始时区 ${r.timeZone} · 用时按毫秒保存`));
+      card.append(summary,body);$('history-list').append(card);
+    }
+  }
+
+  function field(labelText,id,value,options={}) {
+    const label = node('label','',labelText);
+    const input = node(options.multiline ? 'textarea' : 'input');
+    input.id=id;input.value=value ?? '';input.maxLength=options.max || 2000;
+    if (options.multiline) input.rows=options.rows || 3;
+    else input.type=options.type || 'text';
+    if (options.type === 'number') {input.min=String(options.min??1);input.max=String(options.maxNumber??120);input.step='1';}
+    if (options.required) input.required=true;
+    label.append(input); return label;
+  }
+  function openEditor(mode) {
+    if (mode !== 'goal') editable(state);
+    editMode=mode;editDraft=C.clone(planNow() || {});
+    $('edit-content').replaceChildren();$('edit-error').textContent='';
+    $('edit-save').textContent=mode==='goal'?'保存目标并重排练习':'保存修改';
+    if (mode === 'plan') {
+      $('edit-title').textContent='把今天的练习调成自己的';
+      $('edit-content').append(node('p','hint','每项时间可改，总时长会随各项之和一起更新。切换常用时间档会重新分配分钟数，保留重合条目的说明和目标。'));
+      const total=node('div','editor-total');total.id='editor-total';$('edit-content').append(total);
+      $('edit-content').append(field('今天的小目标','edit-summary',editDraft.summary,{multiline:true,max:500,required:true,rows:2}));
+      editDraft.items.forEach((i,index)=>{
+        const section=node('section','editor-item');section.append(node('strong','',`${String(index+1).padStart(2,'0')}${i.rest ? ' / 计划内休息' : ' / 练习'}`));
+        const row=node('div','editor-row');row.append(field('练习名称',`item-${index}-title`,i.title,{max:150,required:true}),field('分钟',`item-${index}-minutes`,i.minutes,{type:'number',required:true}));
+        section.append(row,field('怎么做',`item-${index}-instruction`,i.instruction,{multiline:true,required:true}),field('自查目标',`item-${index}-goal`,i.goal,{multiline:true,max:1000,required:true,rows:2}));
+        if (i.tab) section.append(field('短句 / 指法提示',`item-${index}-tab`,i.tab,{multiline:true,rows:3}));
+        $('edit-content').append(section);
+      });
+      const update=()=>{let total=0;editDraft.items.forEach((i,n)=>{total+=Number($(`item-${n}-minutes`).value)||0;});$('editor-total').textContent=`合计 ${total} 分钟 · 保存后即为新的计划总时长（最多 240 分钟）`;};
+      $('edit-content').oninput=update;update();
+    } else if (mode === 'song') {
+      $('edit-title').textContent='想弹的曲目与小段落';
+      $('edit-content').oninput=null;
+      $('edit-content').append(node('p','hint','作品系列是你的喜好方向，具体歌曲由你决定。先不选也可以，计划始终提供原创短句；填写曲名不会自动取得曲谱。'),field('曲名（可留空）','edit-song',state.profile.song,{max:120}),field('段落 / 小节位置（可留空）','edit-section',state.profile.section,{max:120}));
+      $('edit-song').placeholder='例如：你想翻弹的一首动画 OP';$('edit-section').placeholder='例如：副歌前 2 小节 / 简化节奏吉他';
+    } else if (mode === 'goal') {
+      $('edit-title').textContent='从长期目标安排练习';
+      $('edit-content').append(field('长期目标','edit-long-goal',state.profile.longGoal,{multiline:true,max:300,rows:3,required:true}));
+      $('edit-content').append(field('最终想完成怎样的演奏（可留空）','edit-outcome',state.profile.goalOutcome||'',{multiline:true,max:400,rows:2}),field('长期目标 BPM（可留空，不会自动提速）','edit-target-bpm',state.profile.targetBpm??'',{type:'number',min:20,maxNumber:240}));
+      const label=node('label','','练习重点'),select=node('select');select.id='edit-focus';
+      [['auto','根据目标文字自动安排'],['balanced','综合翻弹：旋律与伴奏都练'],['melody','侧重旋律 / 主音'],['rhythm','侧重节奏 / 伴奏']].forEach(([value,text])=>{const o=node('option','',text);o.value=value;select.append(o);});select.value=state.profile.focusMode||'auto';label.append(select);$('edit-content').append(label);
+      $('edit-content').append(node('p','hint','自动模式按“旋律／主音”或“伴奏／和弦”等关键词安排；没限定声部时走综合翻弹路线。暂未选曲也有原创练习。修改目标会重排任务和时间比重，已达成的基础和旧记录保留。'));
+      const preview=node('div','goal-editor-preview');preview.id='goal-editor-preview';$('edit-content').append(preview);
+      const update=()=>{
+        const text=$('edit-long-goal').value.trim();preview.replaceChildren();
+        if(!text){preview.append(node('p','','写下想做到的事，就能预览对应的练习安排。'));return;}
+        const target=$('edit-target-bpm').value===''?null:Number($('edit-target-bpm').value);
+        if(target!==null&&!C.validBpm(target)){preview.append(node('p','','目标 BPM 可留空，或填写20～240的整数。'));return;}
+        const draft=C.clone(state),route=C.changeGoal(draft,text,$('edit-focus').value,C.localDate(),{outcome:$('edit-outcome').value,targetBpm:target}),p=draft.plans[C.localDate()];
+        preview.append(node('strong','',`会这样安排：${route.label}路线`),node('p','hint',`${route.source}。先练「${C.LESSONS[p.lesson].title}」，合计 ${p.budget} 分钟。`));
+        const ul=node('ul');p.items.forEach(i=>ul.append(node('li','',`${i.title} · ${i.minutes} 分钟`)));preview.append(ul,node('p','hint',state.current?'本次练习的目标和计时不变，打卡后应用这里的新安排。':'保存后应用到今天，已有打卡仍保留当时的目标。'));
+      };
+      $('edit-content').oninput=update;select.onchange=update;update();
+    } else {
+      $('edit-title').textContent='在目标路线里选下一步';$('edit-content').oninput=null;
+      const label=node('label','','今天想练哪一课'),select=node('select');select.id='edit-lesson';
+      C.goalRoute(state.profile).lessons.forEach((n,index)=>{const l=C.LESSONS[n],o=node('option','',`${index+1}. ${l.title} · ${l.phase}`);o.value=String(n);select.append(o);});select.value=String(editDraft.lesson);label.append(select);
+      const copy=node('p','hint');copy.id='lesson-description';copy.textContent=C.LESSONS[editDraft.lesson].summary;
+      select.onchange=()=>{copy.textContent=C.LESSONS[Number(select.value)].summary;};
+      $('edit-content').append(label,copy,node('p','hint','这里仅列出服务于长期目标的课程。由你决定继续巩固或换课，保存后重排今天的内容；时间预算保留。计时结束不会当作学会，漏天不跳级。'));
+    }
+    openDialog('edit-dialog');
+  }
+
+  $('edit-form').addEventListener('submit',handle(async event=>{
+    event.preventDefault();
+    let payload;
+    if (editMode === 'plan') {
+      payload=C.clone(editDraft);payload.summary=$('edit-summary').value.trim();
+      payload.items.forEach((i,n)=>{i.title=$(`item-${n}-title`).value.trim();i.minutes=Number($(`item-${n}-minutes`).value);i.instruction=$(`item-${n}-instruction`).value.trim();i.goal=$(`item-${n}-goal`).value.trim();if(i.tab)i.tab=$(`item-${n}-tab`).value;});
+      payload.budget=C.totalMinutes(payload);
+      if (!payload.summary || payload.items.some(i=>!i.title||!i.instruction||!i.goal||!Number.isInteger(i.minutes)||i.minutes<1||i.minutes>120) || payload.budget>240) throw new Error('请填写每项名称、说明和目标；每项 1～120 整分钟，总时长不超过 240 分钟。');
+    } else if (editMode === 'song') payload={song:$('edit-song').value.trim(),section:$('edit-section').value.trim()};
+    else if (editMode === 'goal') payload={text:$('edit-long-goal').value.trim(),focus:$('edit-focus').value,outcome:$('edit-outcome').value,targetBpm:$('edit-target-bpm').value===''?null:Number($('edit-target-bpm').value)};
+    else payload=Number($('edit-lesson').value);
+    await transact(s=>{
+      if (editMode === 'goal') {C.changeGoal(s,payload.text,payload.focus,C.localDate(),{outcome:payload.outcome,targetBpm:payload.targetBpm});return;}
+      editable(s);
+      if (editMode === 'plan') s.plans[viewDate]=payload;
+      if (editMode === 'song') {
+        Object.assign(s.profile,payload);const p=s.plans[viewDate];p.song=payload.song;p.section=payload.section;
+        const generated=C.createPlan(viewDate,s.profile.budget,s.profile,p.lesson);
+        p.items=p.items.map(i=>{if(i.id!=='song')return i;const fresh=generated.items.find(g=>g.id==='song') || C.createPlan(viewDate,30,s.profile,p.lesson).items.find(g=>g.id==='song');return {...fresh,minutes:i.minutes};});
+      }
+      if (editMode === 'lesson') {if(!C.goalRoute(s.profile).lessons.includes(payload))throw new Error('请选择当前长期目标路线中的课程。');s.profile.lesson=payload;s.plans[viewDate]=C.dailyPlan(s,viewDate,s.plans[viewDate]?.budget||s.profile.budget,payload);}
+    });
+    closeDialog('edit-dialog');announce(editMode==='goal'?(state.current?'长期目标已保存，当前练习结束后按新目标练习。':'长期目标、学习路线和今日练习已一起更新。'):'修改已保存。');
+  }));
+
+  document.querySelectorAll('[data-budget]').forEach(button=>button.addEventListener('click',handle(async()=>{
+    const budget=Number(button.dataset.budget);
+    await transact(s=>{editable(s);s.profile.budget=budget;const previous=s.plans[viewDate],next=C.dailyPlan(s,viewDate,budget,previous?.lesson ?? s.profile.lesson);if(previous){next.summary=previous.summary;next.items=next.items.map(i=>{const old=previous.items.find(o=>o.id===i.id);return old?{...old,minutes:i.minutes}:i;});}s.plans[viewDate]=next;});
+    announce(`计划已调整为 ${budget} 分钟${budget===60?'，含 5 分钟计划内休息':''}。`);
+  })));
+  $('plan-date').addEventListener('change',handle(async()=>{
+    if (state.current) {$('plan-date').value=state.current.date;return;}
+    const next=$('plan-date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(next)||next>C.localDate()){render();return;}
+    viewDate=next;render();
+  }));
+  $('back-today').addEventListener('click',handle(async()=>{viewDate=C.localDate();await transact(s=>{if(!s.plans[viewDate])s.plans[viewDate]=C.dailyPlan(s,viewDate);});}));
+  $('advance-lesson').onclick=handle(()=>transact(s=>{editable(s);const p=s.plans[viewDate],progress=C.progress(s,p.lesson);if(!progress.ready)throw new Error('先完成本课核心技巧的自评，再决定是否进入下一课。');s.profile.lesson=progress.next;s.plans[viewDate]=C.dailyPlan(s,viewDate,p.budget,progress.next);}));
+  $('goal-edit').onclick=handle(()=>openEditor('goal'));
+  $('song-edit').onclick=handle(()=>openEditor('song'));
+  $('plan-edit').onclick=handle(()=>openEditor('plan'));
+  $('lesson-open').onclick=handle(()=>openEditor('lesson'));
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDialog(b.dataset.close));
+
+  $('timer-start').addEventListener('click',handle(async()=>{
+    if(state.current?.status==='review'){openReview();return;}
+    await transact(s=>{
+      const now=Date.now();
+      if(!s.current){if(viewDate!==C.localDate())throw new Error('请回到今天开始练习。');s.current=C.begin(s.plans[viewDate],now);}
+      else if(s.current.status==='running')s.current=C.pause(s.current,now);
+      else if(s.current.status==='paused'){s.current.segmentStartedAt=now;s.current.status='running';}
+    });
+    if(state.current?.status!=='running')metronome.stop();
+    announce(state.current?.status==='running'?'计时已开始。':'计时已暂停，暂停时间不计入。');
+  }));
+  $('timer-finish').addEventListener('click',handle(async()=>{
+    metronome.stop();
+    await transact(s=>{const c=currentRequired(s);s.current=C.pause(c);s.current.status='review';s.current.endedAt=Date.now();});
+  }));
+
+  function openReview() {
+    const c=state.current;if(!c||$('checkin-dialog').open)return;
+    $('checkin-time').textContent=`本次实际 ${C.formatDuration(C.elapsed(c))} · 计划 ${C.totalMinutes(c.plan)} 分钟 · ${c.date}`;
+    $('checkin-error').textContent='';$('assessments').replaceChildren();
+    c.plan.items.filter(i=>!i.rest).forEach((i,n)=>{
+      const row=node('div','assessment'),copy=node('div');const title=node('label','',i.title);title.htmlFor=`assess-${n}`;copy.append(title,node('p','',i.goal));
+      if(C.coreIds(c.plan).includes(i.id)){row.classList.add('core-assessment');copy.prepend(node('span','pill','核心技巧 · 决定进阶'));}else copy.prepend(node('span','small muted','辅助项 · 可不评'));
+      const select=node('select');select.id=`assess-${n}`;select.dataset.assessment=i.id;
+      [['unrated','还没自评'],['working','再练练'],['met','达到了']].forEach(([value,text])=>{const option=node('option','',text);option.value=value;select.append(option);});select.value=c.assessments[i.id]||'unrated';row.append(copy,select);$('assessments').append(row);
+      select.onchange=handle(()=>transact(s=>{currentRequired(s).assessments[i.id]=select.value;},false));
+    });
+    $('bottleneck-options').replaceChildren();
+    Object.entries(C.BOTTLENECKS).forEach(([code,text])=>{const label=node('label','inline-check'),input=node('input');input.type='checkbox';input.value=code;input.dataset.bottleneck=code;input.checked=!!c.bottlenecks?.includes(code);label.append(input,node('span','',text));input.onchange=handle(()=>{const codes=[...$('bottleneck-options').querySelectorAll('input:checked')].map(i=>i.value);return transact(s=>{currentRequired(s).bottlenecks=codes;},false);});$('bottleneck-options').append(label);});
+    $('stable-bpm-input').value=c.stableBpm??'';
+    $('note-input').value=c.note;$('stuck-input').value=c.stuck;$('next-input').value=c.next;
+    openDialog('checkin-dialog');
+  }
+  for (const [id,key] of [['note-input','note'],['stuck-input','stuck'],['next-input','next']]) $(id).addEventListener('input',handle(()=>{const value=$(id).value;return transact(s=>{currentRequired(s)[key]=value;},false);}));
+  $('stable-bpm-input').onchange=handle(()=>{const value=$('stable-bpm-input').value===''?null:Number($('stable-bpm-input').value);if(value!==null&&!C.validBpm(value))throw new Error('稳定 BPM 请填20～240的整数，或留空。');return transact(s=>{currentRequired(s).stableBpm=value;},false);});
+  async function backFromReview(){await transact(s=>{if(s.current){s.current.status='paused';s.current.endedAt=null;}});closeDialog('checkin-dialog');}
+  $('checkin-close').onclick=handle(backFromReview);$('checkin-back').onclick=handle(backFromReview);
+  $('checkin-dialog').addEventListener('cancel',handle(async e=>{e.preventDefault();await backFromReview();}));
+  $('checkin-form').addEventListener('submit',handle(async event=>{
+    event.preventDefault();$('checkin-save').disabled=true;
+    const values={note:$('note-input').value,stuck:$('stuck-input').value,next:$('next-input').value,bottlenecks:[...$('bottleneck-options').querySelectorAll('input:checked')].map(i=>i.value),stableBpm:$('stable-bpm-input').value===''?null:Number($('stable-bpm-input').value),assessments:{}};
+    $('assessments').querySelectorAll('select').forEach(n=>{values.assessments[n.dataset.assessment]=n.value;});
+    try {
+      if(values.stableBpm!==null&&!C.validBpm(values.stableBpm))throw new Error('稳定 BPM 请填20～240的整数，或留空。');
+      await transact(s=>{if(!s.current)return;Object.assign(s.current,values);C.finish(s);const today=C.localDate(),budget=s.plans[today]?.budget||s.profile.budget;s.plans[today]=C.dailyPlan(s,today,budget);});
+      viewDate=C.localDate();closeDialog('checkin-dialog');render();announce('本次打卡已保存。技巧目标按你的自评记录，短练也算完成。');
+    } finally {$('checkin-save').disabled=false;}
+  }));
+
+  function exportBackup() {
+    const blob=new Blob([JSON.stringify(C.exportState(state),null,2)],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download=`今日练琴-备份-${C.localDate()}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    announce('已生成 JSON 备份，请查看浏览器下载。');
+  }
+  function openData(){pendingImport=null;$('import-file').value='';$('import-preview').hidden=true;$('import-confirm').hidden=true;$('data-message').textContent='';openDialog('data-dialog');}
+  ['data-open','footer-data'].forEach(id=>$(id).onclick=openData);
+  ['data-export','history-export'].forEach(id=>$(id).onclick=handle(exportBackup));
+  $('import-file').addEventListener('change',handle(async()=>{
+    pendingImport=null;$('import-confirm').hidden=true;$('import-preview').hidden=true;
+    try {
+      if(state.current)throw new Error('请先完成本次练习打卡，再导入备份，避免覆盖进行中的练习。');
+      const file=$('import-file').files[0];if(!file)return;if(file.size>10*1024*1024)throw new Error('备份文件超过 10 MB，暂不支持导入。');
+      pendingImport=C.importBackup(JSON.parse(await file.text()));
+      $('import-preview').textContent=`已检查格式：${pendingImport.records.length} 次打卡、${Object.keys(pendingImport.plans).length} 天计划${pendingImport.current?'，含一段待继续的练习':''}。点击确认后，将替换本浏览器的 ${state.records.length} 次打卡。`;
+      $('import-preview').hidden=false;$('import-confirm').hidden=false;$('data-message').textContent='';
+    }catch(error){$('data-message').textContent=error instanceof SyntaxError?'JSON 无法解析，原记录没有被替换。':error.message;}
+  }));
+  $('import-confirm').addEventListener('click',handle(async()=>{
+    if(!pendingImport)return;
+    const imported=C.clone(pendingImport);
+    await transact(s=>{
+      if(s.current)throw new Error('另一标签页有进行中的练习，请先完成打卡再导入。');
+      Object.keys(s).forEach(k=>delete s[k]);Object.assign(s,imported);
+      // Explicit replacement is also the recovery route for a corrupt storage value.
+      try{localStorage.setItem(C.KEY,JSON.stringify(s));storageOkay=true;$('storage-warning').hidden=true;}
+      catch(error){storageOkay=false;storageWarning('备份已载入本页，但浏览器仍无法保存。关闭或刷新前请导出备份。');}
+      viewDate=s.current?.date||C.localDate();if(!s.plans[viewDate]&&!s.current)s.plans[viewDate]=C.dailyPlan(s,viewDate);
+    });
+    pendingImport=null;$('data-message').textContent='备份已导入；如有进行中的计时，以暂停状态恢复。';$('import-confirm').hidden=true;$('import-preview').hidden=true;
+    if(state.current?.status==='review'){closeDialog('data-dialog');openReview();}
+    announce('备份已导入。');
+  }));
+
+  window.addEventListener('storage',event=>{
+    if(event.key!==C.KEY||!storageOkay)return;
+    try{const updated=readStored();if(updated){state=updated;render();announce('已更新另一标签页保存的练习。');}}
+    catch(error){storageWarning('另一标签页的记录无法读取。本页内容暂时保留，请先导出备份。');}
+  });
+  window.addEventListener('beforeunload',event=>{if(!storageOkay&&(state.current||state.records.length)){event.preventDefault();event.returnValue='';}});
+  transact(s=>{const today=C.localDate();if(!s.plans[today])s.plans[today]=C.dailyPlan(s,today);}).catch(error=>storageWarning(error.message));
+  setInterval(tick,500);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('focus',tick);
+  window.addEventListener('pageshow',tick);
+})();
+
+</script>
+</body>
+</html>
