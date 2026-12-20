@@ -35,6 +35,9 @@
 .video-self-report{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin:12px 0}.video-self-report label{font-size:12px;margin:0}.video-self-report .muted{font-size:10px}
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.video-self-report{grid-template-columns:1fr}.video-self-report label{font-size:13px}#camera-actions{position:sticky;bottom:-18px;z-index:3;background:var(--paper);padding:10px 0;border-top:1px solid var(--line)}#video-dialog .video-preview-wrap{max-height:30dvh}.delivery-choice{margin:10px 0}.delivery-choice p{font-size:11px!important;line-height:1.6!important}.video-controls button#record-stop{min-width:80px}}
+.practice-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:0 0 30px;scroll-margin-top:18px}.practice-overview h2{font-size:20px;letter-spacing:-.4px}.practice-overview h3{font-size:20px;line-height:1.5}.today-brief{margin:0;padding:23px 25px;min-width:0}.brief-course{font-size:11px!important;color:var(--muted);margin:6px 0 9px!important}.brief-task-name{font-size:13px!important;font-weight:650}.brief-task-time{font-size:12px!important;color:var(--green);font-weight:650;margin:9px 0 13px!important;font-variant-numeric:tabular-nums}.brief-criterion{border-left:3px solid var(--green);background:var(--paper);padding:12px 14px;margin:12px 0}.brief-label{display:block;font-size:11px;font-weight:650;color:var(--green);letter-spacing:.1px}.brief-criterion p{font-size:16px;line-height:1.8;margin:5px 0 0;overflow-wrap:anywhere}.brief-action{font-size:12px!important;line-height:1.9!important;overflow-wrap:anywhere}.brief-task-link{display:inline-block;text-decoration:underline;text-underline-offset:3px;color:var(--green);font-size:12px;padding:5px 0}.brief-checkin-note{font-size:11px!important;color:var(--muted);line-height:1.9!important;margin:12px 0 0!important}.today-brief .lesson-footer{margin-top:12px}.today-brief .plan-purpose{font-size:11px}.upcoming-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:23px 25px;min-width:0}.upcoming-card h2{white-space:nowrap}.upcoming-card .pill{font-size:10px;text-align:center}.next-status{font-size:12px;color:var(--green);margin:10px 0 15px;line-height:1.8}.next-branch h3{font-size:16px;margin:6px 0}.next-branch>p:not(.hint){font-size:13px;line-height:1.9;margin:9px 0;overflow-wrap:anywhere}.upcoming-card .hint{font-size:11px;line-height:1.9;margin:6px 0;overflow-wrap:anywhere}.optional-branch{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}#next-optional-title{font-size:13px;font-weight:650;line-height:1.8;margin:7px 0}.future-preview{grid-column:1/-1;border:1px solid var(--line);border-radius:13px;padding:18px 23px;background:var(--paper);min-width:0}.future-preview h3{font-size:15px}.future-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:15px 0 0;padding:0}.future-step{border-left:2px solid var(--line);padding-left:12px;min-width:0;overflow-wrap:anywhere}.future-step strong{display:block;font-size:13px;line-height:1.8;margin:3px 0}.future-step p{font-size:11px;line-height:1.9;margin-top:6px}.future-why,.future-condition{color:var(--muted)}.future-condition{border-top:1px dashed var(--line);padding-top:5px}
+@media(max-width:700px){.intro{padding:20px 0}.intro h1{font-size:26px;line-height:1.35}.intro-copy{display:none}.intro .eyebrow{font-size:9px;letter-spacing:.5px}.long-goal{margin-top:12px}.goal-path{margin-top:12px;padding:10px 13px}.goal-path:not([open]){padding:10px 13px}.goal-path:not([open]) .eyebrow{display:none}.goal-path-heading h2{font-size:13px!important}.goal-path-heading .pill{font-size:9px}.practice-overview{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:22px}.practice-overview h2{font-size:18px}.today-brief,.upcoming-card{padding:17px 18px}.today-brief h3{font-size:18px;margin-top:6px}.brief-course{font-size:10px!important;margin-bottom:5px!important}.brief-task-time{font-size:11px!important;margin-bottom:10px!important}.brief-criterion{padding:10px 12px;margin:9px 0}.brief-criterion p{font-size:14px;line-height:1.8}.brief-checkin-note{font-size:11px!important;margin-top:8px!important}.today-brief .plan-purpose{display:none}.today-brief .lesson-footer{font-size:10px;gap:9px}.next-status{margin:8px 0 11px;font-size:11px}.upcoming-card .hint{font-size:11px}.optional-branch{margin-top:11px;padding-top:10px}.future-preview{padding:16px 17px}.future-steps{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:12px}.future-step p{font-size:12px}.future-step strong{font-size:13px}.future-condition{border-top:0;padding-top:0}.future-preview .lesson-header{gap:8px}.future-preview .small{font-size:10px}}
+@media(max-width:360px){.topbar{height:70px}.intro{padding:16px 0}.intro h1{font-size:23px}.today-brief,.upcoming-card{padding:15px}.practice-overview h2{font-size:17px}.brief-task-time{line-height:1.8}.upcoming-card .pill{font-size:9px;padding:3px 5px}.future-preview h3{font-size:14px}}
 
 </style>
   
@@ -64,8 +67,32 @@ html:has(dialog[open]){overflow:hidden}
         <p id="goal-outcome-copy" class="route-criterion"></p>
       </details>
     </section>
-    <main>
-      <section id="practice" class="workspace" aria-label="今日练琴">
+    <main id="practice">
+      <section id="practice-overview" class="practice-overview" aria-label="今日达标标准和后续安排">
+        <article class="lesson-card today-brief" aria-labelledby="brief-heading">
+          <div class="lesson-header"><h2 id="brief-heading">今天要达成什么</h2><button id="plan-edit" class="text-button">编辑计划 ↗</button></div>
+          <p id="brief-course" class="brief-course"></p>
+          <h3 id="lesson-title"></h3><p id="brief-task-name" class="brief-task-name" hidden></p>
+          <p id="brief-task-time" class="brief-task-time"></p>
+          <div class="brief-criterion"><span class="brief-label">这样算练稳 · 自己检查</span><p id="today-goal"></p></div>
+          <p id="today-action" class="brief-action"></p><a class="brief-task-link" href="#task-list">看完整指法与任务 ↓</a>
+          <p id="brief-summary" class="hint" hidden></p>
+          <p class="brief-checkin-note">时间没用满也能打卡；计时结束不等于技巧达标。结束时，对照上面的标准给核心任务做自评。</p>
+          <p id="plan-purpose" class="plan-purpose"></p>
+          <p id="adaptation-copy" class="plan-purpose" hidden></p>
+          <div class="lesson-footer"><span id="progress-copy"></span><button id="lesson-open" class="text-button">选择课程</button></div>
+          <span id="lesson-badge" class="sr-only"></span>
+        </article>
+        <section class="upcoming-card" aria-labelledby="upcoming-heading">
+          <div class="lesson-header"><h2 id="upcoming-heading">后续怎么练</h2><span class="pill">预告 · 不自动换课</span></div>
+          <p id="next-status" class="next-status"></p>
+          <div class="next-branch"><span class="brief-label">下一次，先按这个安排</span><h3 id="next-practice-title"></h3><p id="next-budget" class="hint"></p><p id="next-practice-copy"></p><p id="next-core-standard" class="hint"></p></div>
+          <div class="optional-branch"><span class="brief-label">如果核心技巧已自评达标</span><p id="next-optional-title"></p><p id="next-optional-goal" class="hint"></p><p id="next-gate" class="hint"></p><button id="advance-lesson" class="outline advance-button" hidden>按自评尝试下一课</button></div>
+          <p id="next-preview-note" class="brief-checkin-note"></p>
+        </section>
+        <section class="future-preview" aria-labelledby="future-heading"><div class="lesson-header"><h3 id="future-heading">再往后，逐步练到</h3><span class="muted small">只作路线预告</span></div><ol id="future-steps" class="future-steps"></ol></section>
+      </section>
+      <section class="workspace" aria-label="今日练琴">
         <div class="plan-column">
           <div class="section-line"><div><span class="eyebrow">TODAY'S SESSION</span><h2 id="plan-heading">今天练什么</h2></div><label class="date-control"><span class="sr-only">查看计划日期</span><input id="plan-date" type="date"></label></div>
           <div id="crossday" class="notice" hidden></div>
@@ -74,14 +101,6 @@ html:has(dialog[open]){overflow:hidden}
           <div id="plan-content">
             <div class="budget-bar"><span>今天有多少时间？</span><div class="segments" role="group" aria-label="练习时间预算"><button data-budget="5" aria-pressed="false">5 分钟</button><button data-budget="15" aria-pressed="false">15 分钟</button><button data-budget="30" aria-pressed="true">30 分钟</button><button data-budget="60" aria-pressed="false">60 分钟</button></div></div>
             <p id="budget-lock" class="hint" hidden>本次计划已锁定；结束打卡后可切换时间、日期或编辑计划。</p>
-            <article class="lesson-card">
-              <div class="lesson-header"><span id="lesson-badge" class="pill"></span><button id="plan-edit" class="text-button">编辑计划 ↗</button></div>
-              <h3 id="lesson-title"></h3><p id="today-goal"></p>
-              <p id="plan-purpose" class="plan-purpose"></p>
-              <p id="adaptation-copy" class="plan-purpose" hidden></p>
-              <div class="lesson-footer"><span id="progress-copy"></span><button id="lesson-open" class="text-button">选择课程</button></div>
-              <button id="advance-lesson" class="outline advance-button" hidden>按自评尝试下一课</button>
-            </article>
             <div class="song-line"><span class="small-icon" aria-hidden="true">♪</span><div><span class="muted small">自选曲目 / 段落</span><p id="song-copy"></p></div><button id="song-edit" class="text-button">填写</button></div>
             <details class="tool-bridge">
               <summary><span class="pill">配套工具</span><span>用 FretGirl 看指板、查和弦</span><span aria-hidden="true">›</span></summary>
@@ -326,10 +345,32 @@ globalThis.GuitarCore = (() => {
     next.adaptation={sourceId:record.id,date:record.date,codes};
     return withBpm(next,planBpm(plan));
   }
-  function dailyPlan(state,date,budget=state.profile.budget,lesson=state.profile.lesson) {
+  function nextBudget(state,date) {
+    const previous=Object.entries(state.plans).filter(([d,p])=>d<=date&&p.lesson===state.profile.lesson&&(p.goal?.revision||1)===(state.profile.goalRevision||1)).sort(([a],[b])=>b.localeCompare(a))[0]?.[1];
+    return previous?.budget||state.profile.budget;
+  }
+  function dailyPlan(state,date,budget=nextBudget(state,date),lesson=state.profile.lesson) {
     const base=createPlan(date,budget,state.profile,lesson);
-    const latest=[...state.records].filter(r=>r.actualMs>0&&Array.isArray(r.bottlenecks)).sort((a,b)=>b.endedAt-a.endedAt)[0];
-    return feedbackPlan(base,latest);
+    const latest=[...state.records].reverse().filter(r=>r.actualMs>0&&Array.isArray(r.bottlenecks)).sort((a,b)=>b.endedAt-a.endedAt)[0];
+    const next=feedbackPlan(base,latest);
+    // Carry explicit task edits forward only within the same goal revision/course.
+    // Feedback still reallocates the same budget when the selected bottlenecks change.
+    const compatible=p=>p&&p.lesson===lesson&&(p.goal?.focus||'balanced')===base.goal.focus&&(p.goal?.revision||1)===base.goal.revision&&p.song===base.song&&p.section===base.section;
+    const candidates=[state.plans[date],state.current?.plan,...Object.entries(state.plans).filter(([d])=>d<=date).sort(([a],[b])=>b.localeCompare(a)).map(([,p])=>p)];
+    const previous=candidates.find(compatible);
+    if(!previous)return next;
+    const oldProfile={...state.profile,focusMode:previous.goal?.focus||'balanced',longGoal:previous.goal?.text||state.profile.longGoal,goalRevision:previous.goal?.revision||1,song:previous.song,section:previous.section,tempoByLesson:{[lesson]:planBpm(previous)}};
+    const standard=feedbackPlan(createPlan(previous.date,previous.budget,oldProfile,lesson),previous.adaptation?{id:previous.adaptation.sourceId,date:previous.adaptation.date,bottlenecks:previous.adaptation.codes}:null);
+    for(const item of next.items){
+      const old=previous.items.find(i=>i.id===item.id),original=standard.items.find(i=>i.id===item.id);
+      if(!old||!original)continue;
+      for(const field of ['title','instruction','goal','tab'])if(old[field]!==original[field]){if(old[field]===undefined)delete item[field];else item[field]=old[field];}
+    }
+    if(previous.summary!==standard.summary)next.summary=previous.summary;
+    else next.summary=next.items.find(i=>i.id==='phrase')?.goal||next.summary;
+    const sameIds=previous.items.length===next.items.length&&next.items.every(i=>previous.items.some(p=>p.id===i.id));
+    if(previous.budget===budget&&sameIds)next.items.forEach(i=>{i.minutes=previous.items.find(p=>p.id===i.id).minutes;});
+    return withBpm(next,validBpm(state.profile.tempoByLesson?.[lesson])?state.profile.tempoByLesson[lesson]:planBpm(previous));
   }
   function setTempo(state,date,bpm,now=Date.now()) {
     if(!validBpm(bpm))throw new Error('BPM 请填 20～240 的整数。');
@@ -375,12 +416,58 @@ globalThis.GuitarCore = (() => {
     state.current = null;
     return record;
   }
-  function progress(state, lesson) {
-    const focus=goalRoute(state.profile).focus;
+  function sameCore(a,b) {
+    if(a.lesson!==b.lesson||planBpm(a)!==planBpm(b)||(a.lesson>=5&&(a.goal?.focus!==b.goal?.focus)))return false;
+    const ids=coreIds(a),other=coreIds(b);
+    return ids.length>0&&ids.length===other.length&&ids.every(id=>{
+      const first=a.items.find(i=>i.id===id),second=b.items.find(i=>i.id===id);
+      return second&&['instruction','goal','tab'].every(key=>(first[key]||'')===(second[key]||''));
+    });
+  }
+  function progress(state, lesson, expectedPlan=null) {
+    const focus=expectedPlan?.goal?.focus||goalRoute(state.profile).focus;
     const records = state.records.filter(r => r.plan.lesson === lesson && r.actualMs > 0&&(lesson<5||r.plan.goal?.focus===focus));
-    const passed=records.filter(coreReached),metDays = new Set(passed.map(r => r.date)).size;
-    const path = goalRoute(state.profile).lessons, next = path[path.indexOf(lesson)+1];
+    const passed=records.filter(r=>coreReached(r)&&(!expectedPlan||sameCore(r.plan,expectedPlan))),metDays = new Set(passed.map(r => r.date)).size;
+    const path = ROUTES[focus].lessons, next = path[path.indexOf(lesson)+1];
     return { practices: records.length, metDays,coreSuccesses:passed.length, ready: passed.length>0 && path.includes(lesson) && next !== undefined, next };
+  }
+  function practiceBrief(state,plan,today=localDate()) {
+    const core=plan.items.find(i=>i.id===coreIds(plan)[0]);
+    const current=state.current?.plan.id===plan.id?state.current:null;
+    const focus=plan.goal?.focus||goalRoute(state.profile).focus;
+    const pending=!!current&&(plan.goal?.revision||1)!==(state.profile.goalRevision||1);
+    const future=pending?(state.plans[today]||dailyPlan(state,today,plan.budget)):dailyPlan(state,today,plan.budget,plan.lesson);
+    const nextCore=future.items.find(i=>i.id===coreIds(future)[0]);
+    const known=[...state.records].reverse().filter(r=>r.actualMs>0&&sameCore(r.plan,future)).sort((a,b)=>b.endedAt-a.endedAt);
+    const last=known[0],passed=known.filter(coreReached),route=ROUTES[future.goal?.focus||focus];
+    const remaining=route.lessons.slice(Math.max(0,route.lessons.indexOf(future.lesson)+1));
+    const nextLesson=remaining[0];
+    const recentMet=!!last&&coreReached(last);
+    const drills=future.items.filter(i=>i.id.startsWith('focus_'));
+    const atCurrentStandard=known.length>0;
+    let status=pending?'新目标将在本次结束后应用':recentMet?'最近一次已自评达标，可选下一课':atCurrentStandard?'最近一次未达标或未自评，先巩固当前小段':state.records.some(r=>r.plan.lesson===future.lesson)?'当前任务或速度已变化，按新标准再自查':'先练这一个小目标，练后再自评';
+    if(!nextCore)status='当前计划没有核心技巧项，先编辑一条可自查的任务';
+    const nextTitle=pending?`按新目标练：${nextCore?.title||LESSONS[future.lesson].title}`:`继续巩固：${nextCore?.title||LESSONS[future.lesson].title}`;
+    const steps=remaining.slice(0,3).map((lesson,index)=>{
+      const p=createPlan(today,future.budget,state.profile,lesson),item=p.items.find(i=>i.id===coreIds(p)[0]);
+      const previousTitle=index===0?(nextCore?.title||LESSONS[future.lesson].title):LESSONS[remaining[index-1]].title;
+      return {lesson,title:item.title,bpm:planBpm(p),goal:item.goal,why:purposeFor('phrase',p.goal?.focus||focus,lesson),condition:`先把「${previousTitle}」的核心标准自评达标，再自己选择这一课。`};
+    });
+    if(steps.length<2){
+      steps.push({lesson:null,title:future.song?`回到「${future.song}」的简化声部`:'选定一首歌的一个简化声部',bpm:planBpm(future),goal:future.song?`从${future.section||'自己选定的2～4小节'}开始，沿用本页慢速循环和连接的练法；曲谱仍由你选定。`:'选旋律或伴奏中的一种，先圈出2～4小节；未选好谱前，继续当前原创小段。',why:'把已练的稳拍、换弦或和弦动作接到真正想翻弹的歌里。',condition:'当前片段的音、节奏和接点已自评稳定，再换片段；不自动提速。'});
+    }
+    if(steps.length<2)steps.push({lesson:null,title:future.song?`逐段连起「${future.song}」`:'把两个已稳的小片段连起来',bpm:planBpm(future),goal:future.song?'先检查一个段落接点，慢速连接主歌或副歌；再逐段加长，不要求一次练完整首。':'选曲后从相邻的两个2～4小节开始；未选曲时继续当前原创顺序，不当作已学会目标歌曲。',why:'把分开弹稳的片段组织成歌曲的简化演奏。',condition:'前后片段分别连续3遍音对拍稳，再连接；接点还卡就回到两边的短循环。'});
+    return {
+      task:core||null,lessonTitle:LESSONS[plan.lesson].title,bpm:planBpm(plan),budget:totalMinutes(plan),
+      action:core?.instruction.split(/(?<=[。！？])\s*/)[0]||'请在计划中填写核心任务的操作和目标。',
+      summary:plan.summary,location:plan.song?`${plan.song}${plan.section?' / '+plan.section:' / 段落待填写'}`:'未选曲，使用本页原创练习',
+      status,progress:progress(state,plan.lesson,plan),pending,future,nextCore:nextCore||null,
+      nextTitle,nextBpm:planBpm(future),drills,
+      consolidation:drills.length?`先做${drills.map(i=>`「${i.title}」${i.minutes}分钟`).join('、')}，再回到「${nextCore?.title||'核心任务'}」${nextCore?.minutes||0}分钟。`:`沿用「${nextCore?.title||'核心任务'}」${nextCore?.minutes||0}分钟；操作和自查标准不变，卡住就先拆最短动作。`,
+      gate:passed.length?`当前任务和速度已有${passed.length}次核心自评达标；${recentMet?'可以选择下一步，也能继续巩固。':'最近一次仍需巩固，之前的达标记录保留；也可自行选择下一步。'}`:'尚无当前任务、当前速度的核心达标自评；练后对照标准选择“达到了”，再决定换课。',
+      optional:nextLesson===undefined?{title:'已到最后一节内置课',copy:'达标后可换同一首歌的下一个简化片段，再逐步连接；没有选好谱时继续原创练习。'}:{lesson:nextLesson,title:LESSONS[nextLesson].title,copy:`下一课目标：${createPlan(today,future.budget,state.profile,nextLesson).items.find(i=>i.id==='phrase')?.goal||LESSONS[nextLesson].goal} 进入前先自评本课达标，再自己选择。`},
+      steps
+    };
   }
   function changeGoal(state, text, focusMode, date = localDate(),options={}) {
     if (!text.trim() || text.length > 300 || !['auto','balanced','melody','rhythm'].includes(focusMode)) throw new Error('请写下长期目标，并选择有效的练习重点。');
@@ -439,7 +526,7 @@ globalThis.GuitarCore = (() => {
     if (result.current) result.current = pause(result.current, result.current.segmentStartedAt || Date.now());
     return result;
   }
-  return { VERSION, KEY, DEFAULT_GOAL,DEFAULT_OUTCOME,BOTTLENECKS,validBpm,defaultBpm,planBpm,withBpm,setTempo,lastStable,coreIds,coreReached,feedbackPlan,dailyPlan, FRETGIRL_URL, LESSONS, ROUTES, goalRoute, roadmap, purposeFor, fretGirlGuide, changeGoal, clone, localDate, uid, initial, createPlan, totalMinutes, elapsed, pause, begin, finish, progress, formatDuration, validate, exportState, importBackup };
+  return { VERSION, KEY, DEFAULT_GOAL,DEFAULT_OUTCOME,BOTTLENECKS,validBpm,defaultBpm,planBpm,withBpm,setTempo,lastStable,coreIds,coreReached,sameCore,practiceBrief,feedbackPlan,dailyPlan, FRETGIRL_URL, LESSONS, ROUTES, goalRoute, roadmap, purposeFor, fretGirlGuide, changeGoal, clone, localDate, uid, initial, createPlan, totalMinutes, elapsed, pause, begin, finish, progress, formatDuration, validate, exportState, importBackup };
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.GuitarCore;
 
@@ -764,14 +851,15 @@ globalThis.GuitarTools=(()=>{
     if (current && current.date !== today) $('crossday').textContent = `这次练习从 ${current.date} 开始，跨天后仍记在开始日。请先完成本次打卡，再回到今天；暂停时间不计入。`;
     $('no-plan').hidden = !!p;
     $('plan-content').hidden = !p;
+    $('practice-overview').hidden = !p;
     if (p) {
-      const course = C.LESSONS[p.lesson], progress = C.progress(state,p.lesson);
+      const course = C.LESSONS[p.lesson], progress = C.progress(state,p.lesson,p);
       const routeIndex = C.ROUTES[p.goal?.focus||C.goalRoute(state.profile).focus].lessons.indexOf(p.lesson);
       $('lesson-badge').textContent = `${course.phase} / ${routeIndex<0?'原计划':`路线第 ${String(routeIndex+1).padStart(2,'0')} 课`}`;
       $('lesson-title').textContent = course.title;
-      $('today-goal').textContent = p.summary;
+      renderBrief(p);
       $('plan-purpose').textContent = `为长期目标打下这一步：${C.purposeFor('phrase',p.goal?.focus||C.goalRoute(state.profile).focus,p.lesson)}`;
-      $('progress-copy').textContent = progress.ready ? `核心目标已自评达标 ${progress.coreSuccesses} 次，可以自己选择下一课：${C.LESSONS[progress.next].title}。` : `本课已练 ${progress.practices} 次 · 核心目标自评达标 ${progress.coreSuccesses} 次 · 按自己的节奏继续`;
+      $('progress-copy').textContent = `本课已练 ${progress.practices} 次 · 当前任务与速度的核心自评达标 ${progress.coreSuccesses} 次`;
       $('song-copy').textContent = p.song ? `${p.song}${p.section ? ` / ${p.section}` : ' / 段落未填'}` : '尚未选曲，今天先练下方原创短句';
       $('song-edit').textContent = p.song ? '修改' : '填写';
       const rest = p.items.filter(i=>i.rest).reduce((n,i)=>n+i.minutes,0);
@@ -793,6 +881,34 @@ globalThis.GuitarTools=(()=>{
     tick();
     if (current?.status === 'review') openReview();
     else if ($('checkin-dialog').open) closeDialog('checkin-dialog');
+  }
+
+  function renderBrief(plan) {
+    const brief=C.practiceBrief(state,plan),core=brief.task,archived=!state.current&&viewDate!==C.localDate();
+    $('brief-heading').textContent=archived?'这天的练习目标':state.current?'本次要达成什么':'今天要达成什么';
+    $('brief-course').textContent=`${C.ROUTES[plan.goal?.focus||C.goalRoute(state.profile).focus].label} · ${state.current?'本次开始日':'计划日期'} ${plan.date}`;
+    $('brief-task-name').hidden=!core||core.title===brief.lessonTitle;
+    $('brief-task-name').textContent=core?`核心任务：${core.title}`:'';
+    $('brief-task-time').textContent=`练习设置 ${brief.bpm} BPM · 核心 ${core?.minutes||0} / 合计 ${brief.budget} 分钟`;
+    $('today-goal').textContent=core?.goal||'当前没有核心技巧目标；可以在计划里补上具体操作和自查标准。';
+    $('today-action').textContent=`操作起点：${brief.action}`;
+    $('brief-summary').hidden=!core||brief.summary===core.goal;
+    $('brief-summary').textContent=`计划概述：${brief.summary}`;
+    $('next-status').textContent=archived?'当前是历史计划回看；回到今天再使用后续安排。':brief.status;
+    $('next-practice-title').textContent=brief.nextTitle;
+    const rest=brief.future.items.filter(i=>i.rest).reduce((sum,i)=>sum+i.minutes,0);
+    $('next-budget').textContent=`沿用 ${brief.future.budget} 分钟预算 · ${brief.nextBpm} BPM${rest?` · 含 ${rest} 分钟休息`:''}`;
+    $('next-practice-copy').textContent=brief.consolidation;
+    $('next-core-standard').textContent=`未达标或未自评：继续对照「${brief.nextCore?.goal||'自己填写的核心目标'}」练。`;
+    $('next-optional-title').textContent=brief.optional.lesson===undefined?brief.optional.title:`可选下一课：${brief.optional.title}`;
+    $('next-optional-goal').textContent=brief.optional.copy;
+    $('next-gate').textContent=brief.gate;
+    $('next-preview-note').textContent=brief.pending?'本次仍按开始时的任务练；右边是本次打卡后的新目标安排，不改本次快照。':'按当前预算预告，不额外加时；下一次可先改时间。卡点取自勾选反馈，普通备注不会被自动解读。';
+    $('future-steps').replaceChildren();
+    brief.steps.forEach((step,index)=>{
+      const li=node('li','future-step');li.append(node('span','route-number',`预告 ${index+1} · 参考 ${step.bpm} BPM，可降速`),node('strong','',step.title),node('p','future-goal',`练什么：${step.goal}`),node('p','future-why',`为什么：${step.why}`),node('p','future-condition',`进入条件：${step.condition}`));
+      $('future-steps').append(li);
+    });
   }
 
   function renderRoute() {
@@ -1003,7 +1119,7 @@ globalThis.GuitarTools=(()=>{
     viewDate=next;render();
   }));
   $('back-today').addEventListener('click',handle(async()=>{viewDate=C.localDate();await transact(s=>{if(!s.plans[viewDate])s.plans[viewDate]=C.dailyPlan(s,viewDate);});}));
-  $('advance-lesson').onclick=handle(()=>transact(s=>{editable(s);const p=s.plans[viewDate],progress=C.progress(s,p.lesson);if(!progress.ready)throw new Error('先完成本课核心技巧的自评，再决定是否进入下一课。');s.profile.lesson=progress.next;s.plans[viewDate]=C.dailyPlan(s,viewDate,p.budget,progress.next);}));
+  $('advance-lesson').onclick=handle(()=>transact(s=>{editable(s);const p=s.plans[viewDate],progress=C.progress(s,p.lesson,p);if(!progress.ready)throw new Error('先完成当前任务与速度的核心自评，再决定是否进入下一课。');s.profile.lesson=progress.next;s.plans[viewDate]=C.dailyPlan(s,viewDate,p.budget,progress.next);}));
   $('goal-edit').onclick=handle(()=>openEditor('goal'));
   $('song-edit').onclick=handle(()=>openEditor('song'));
   $('plan-edit').onclick=handle(()=>openEditor('plan'));
