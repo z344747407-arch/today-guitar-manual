@@ -1134,6 +1134,7 @@ globalThis.GuitarSongs=(()=>{
     const push=end=>{for(let from=current;from<=end;from+=size)result.push({from,to:Math.min(end,from+size-1),title:name,marked});};
     score.masterBars.forEach((b,index)=>{if(!b.section)return;if(index>0)push(index);current=index+1;name=b.section.text||b.section.marker||'谱内段落';marked=true;});push(score.masterBars.length);return result;
   }
+  function nextSegment(score,to){if(to>=score.masterBars.length)return null;const from=to+1,part=sections(score).find(r=>r.from<=from&&r.to>=from);return {...part,from,to:Math.min(part?.to||score.masterBars.length,from+3),title:part?.title||'后续片段'};}
   function rawTimeline(score){
     const clicks=[],unsupported=[];let generationCount=0;
     for(const bar of score.masterBars){const why=[];if(bar.isFreeTime)why.push('自由拍');if(bar.tempoAutomations.some(a=>a.isLinear))why.push('渐变速度');if(bar.fermata?.size)why.push('延长记号');if(bar.directions?.size)why.push('D.C.／D.S.／Coda等跳转');if(bar.tripletFeel)why.push('摇摆／三连音律动');if(why.length)unsupported.push({bar:bar.index+1,why:why.join('、')});}
@@ -1210,7 +1211,7 @@ globalThis.GuitarSongs=(()=>{
     settings(){return this.run('settings','readonly',s=>s.get('current'));}
     setSettings(value){return this.run('settings','readwrite',s=>s.put(value,'current'));}
   }
-  return {DB,MAX_FILE,MAX_TOTAL,STANDARD,instructions,rangeText,validTempo,parse,fingerprint,tracks,analyse,sections,rawTimeline,timeline,refKey,makePlan,withBpm,originalStandard,progress,Store,clone};
+  return {DB,MAX_FILE,MAX_TOTAL,STANDARD,instructions,rangeText,validTempo,parse,fingerprint,tracks,analyse,sections,nextSegment,rawTimeline,timeline,refKey,makePlan,withBpm,originalStandard,progress,Store,clone};
 })();
 if(typeof module!=='undefined')module.exports=globalThis.GuitarSongs;
 
@@ -1595,7 +1596,7 @@ globalThis.GuitarSongUI=class {
     return next;
   }
   renderBrief(plan,state){
-    const $=this.$,ref=plan.gp,core=plan.items.find(i=>i.id==='phrase'),progress=this.S.progress(state.records,ref.fileId,ref.track,ref.barCount),latest=[...state.records].reverse().find(r=>r.plan.gp&&this.S.refKey(r.plan.gp)===this.S.refKey(ref)),ready=latest?.assessments.phrase==='met'&&this.S.originalStandard(latest.plan),data=this.cache.get(ref.fileId),segments=data?this.S.sections(data.score):[],next=segments.find(r=>r.from>ref.to)||{from:ref.to<ref.barCount?ref.to+1:ref.from,to:Math.min(ref.barCount,ref.to+4),title:'后续片段'},pct=+(ref.scale*100).toFixed(2);
+    const $=this.$,ref=plan.gp,core=plan.items.find(i=>i.id==='phrase'),progress=this.S.progress(state.records,ref.fileId,ref.track,ref.barCount),latest=[...state.records].reverse().find(r=>r.plan.gp&&this.S.refKey(r.plan.gp)===this.S.refKey(ref)),ready=latest?.assessments.phrase==='met'&&this.S.originalStandard(latest.plan),data=this.cache.get(ref.fileId),segments=data?this.S.sections(data.score):[],next=(data?this.S.nextSegment(data.score,ref.to):null)||{from:ref.to<ref.barCount?ref.to+1:ref.from,to:Math.min(ref.barCount,ref.to+4),title:'后续片段'},pct=+(ref.scale*100).toFixed(2);
     $('lesson-title').textContent=core.title;$('brief-course').textContent=`${ref.title} / ${ref.trackName}`;$('lesson-badge').textContent='GP · 原谱目标';$('brief-task-name').hidden=false;$('brief-task-name').textContent=`${ref.title} · ${ref.trackName}`;$('brief-task-time').textContent=`${GuitarCore.planBpm(plan)} BPM起步 · ${pct}%原速 · 共${plan.budget}分钟`;
     const long=core.goal.length>110;$('today-goal').textContent=core.goal;$('today-goal').hidden=long;$('today-goal-preview').hidden=!long;$('today-goal-preview').textContent=long?core.goal.slice(0,70)+'…（查看完整标准）':'';$('today-full-goal').textContent=core.goal;$('today-action').textContent=core.instruction;$('standard-summary').textContent=long?'查看完整原谱标准':'原谱目标与操作';$('brief-summary').hidden=true;
     $('plan-purpose').textContent=`最终：${ref.trackName}按原谱整曲翻弹；可降速和缩短循环，不删音、不改节奏。`;$('progress-copy').textContent=`本轨慢速或更快弹稳 ${progress.stable}/${ref.barCount}小节 · 原速 ${progress.original}小节 · 整轨连续验收 ${progress.wholePasses}次`;$('adaptation-copy').hidden=!ref.feedback;$('adaptation-copy').textContent=ref.feedback||'';$('advance-lesson').hidden=true;
@@ -1615,7 +1616,7 @@ globalThis.GuitarSongUI=class {
     for(const [index,title] of ['选定歌曲与声部','原谱小段与针对短练','回原曲，留下片段成果','连接相邻段落','原速整轨连续验收'].entries()){const li=this.node('li',undefined,`route-step ${index===1?'current':'future'}`);if(index===1)li.setAttribute('aria-current','step');li.append(this.node('span',String(index+1).padStart(2,'0'),'route-number'),this.node('strong',title),this.node('small',index===1?'当前安排，不代表已经掌握':'条件满足后自己选择'));$('goal-roadmap').append(li);}
     this.renderBrief(plan,state);const ref=plan.gp,token=[plan.id,plan.bpm,ref.from,ref.to,ref.track].join(':');if(this.activeToken===token)return;this.activeToken=token;
     const apply=data=>{
-      if(this.app.plan()?.id!==plan.id)return;const timeline=this.S.timeline(data.raw,ref.from,ref.to,ref.scale);timeline.key=token;
+      if(this.app.plan()?.id!==plan.id||this.activeToken!==token)return;this.renderBrief(plan,this.app.state());const timeline=this.S.timeline(data.raw,ref.from,ref.to,ref.scale);timeline.key=token;
       $('gp-score-location').textContent=`${ref.title} · ${ref.trackName} · ${this.S.rangeText(ref.from,ref.to)} · 展开${timeline.bars.length}次小节，${+(ref.scale*100).toFixed(2)}%原速`;
       $('gp-score-error').hidden=true;this.renderScore('gp-score',data.score,ref.track,ref.from,ref.to);this.evidence('gp-active-evidence',this.S.analyse(data.score,ref.track).filter(b=>b.bar>=ref.from&&b.bar<=ref.to).flatMap(b=>b.evidence).slice(0,40));
       if(timeline.blocked.length){this.app.metronome.setScoreTimeline(null);this.app.metronome.setState({bpm:plan.bpm,disabled:true,stable:null});$('gp-score-error').textContent='这一范围含暂不支持的特殊结构，保留看谱；不能可靠循环，请在歌曲面板查看具体提示。';$('gp-score-error').hidden=false;return;}
